@@ -15,50 +15,91 @@
 	},
 	"upload": {
 		"title": "El convertidor de archivos que te encantará.",
-		"subtitle": "Todo el procesamiento de imágenes, audio y documentos es hecho en tu dispositivo. Los vídeos son convertidos en nuestros servidores ultra rápidos. Sin límite de tamaño de archivo, sin anuncios y de código abierto.",
+		"subtitle": "Todos los archivos se procesan en tu dispositivo. Sin límite de tamaño, sin anuncios y totalmente de código abierto.",
 		"uploader": {
 			"text": "Arrastra o haz clic para {action}",
 			"convert": "convertir"
 		},
 		"cards": {
-			"title": "VERT soporta...",
+			"title": "VERT admite...",
 			"images": "Imágenes",
 			"audio": "Audio",
 			"documents": "Documentos",
 			"video": "Vídeo",
-			"video_server_processing": "Soportado por el servidor",
-			"local_supported": "Soportado localmente",
+			"video_server_processing": "Compatible en local y en servidor",
+			"local_supported": "Compatible en local",
 			"status": {
 				"text": "<b>Estado:</b> {status}",
 				"ready": "listo",
+				"partially_ready": "parcialmente listo",
 				"not_ready": "no listo",
-				"not_initialized": "no inicializado",
+				"not_initialized": "aún sin inicializar",
 				"downloading": "descargando...",
 				"initializing": "inicializando...",
 				"unknown": "estado desconocido"
 			},
-			"supported_formats": "Formatos soportados:"
+			"supported_formats": "Formatos admitidos:"
 		},
 		"tooltip": {
-			"partial_support": "Este formato solo se puede convertir a {direction}.",
+			"partial_support": "Este formato solo se puede convertir como {direction}.",
 			"direction_input": "entrada (desde)",
 			"direction_output": "salida (hacia)",
-			"video_server_processing": "Por defecto, los vídeos se suben a un servidor para ser procesados. Aprende cómo instalarlo localmente aquí."
+			"video_server_processing": "Siempre que puede, VERT convierte los vídeos en local, en tu navegador. Algunas conversiones pueden necesitar un servidor; aquí puedes ver cómo montarlo en local."
 		}
 	},
 	"convert": {
+		"archive_file": {
+			"extract": "Extraer archivo comprimido",
+			"extracted": "Se han extraído {extract_count} archivos de '{filename}'. Se han ignorado {ignore_count} elementos.",
+			"detected": "Se han detectado archivos de tipo {type} en '{filename}'.",
+			"detected_sequence": "Se ha detectado una secuencia de {sequence} en '{filename}'.",
+			"sequence_dash": "medios DASH",
+			"audio": "audio",
+			"video": "vídeo",
+			"doc": "documento",
+			"image": "imagen",
+			"archive": "archivo comprimido",
+			"unknown": "desconocido",
+			"extract_error": "Error al extraer '{filename}': {error}",
+			"conversion_failed": "No se han podido convertir {count} archivos de '{filename}'. Consulta '{reportName}' dentro del archivo comprimido para más información."
+		},
+		"image_sequence": {
+			"image_sequence": "Secuencia de imágenes",
+			"individual_frames": "Fotogramas sueltos (ZIP)",
+			"fps": "FPS",
+			"transparency": "Transparencia"
+		},
+		"large_file_warning": "Debido a limitaciones del navegador o del dispositivo, la conversión de vídeo a audio está desactivada para '{filename}' porque supera los {limit} GB. Para archivos de este tamaño te recomendamos usar Firefox o Safari, que tienen menos limitaciones.",
 		"external_warning": {
-			"title": "Advertencia del servidor externo",
-			"text": "Si eliges convertir a un formato de video, esos archivos se cargarán en un servidor externo para convertirlos. ¿Quieres continuar?",
-			"yes": "Sí",
-			"no": "No"
+			"title": "Aviso de servidor externo",
+			"text": "Convertir '{filename}' con los ajustes actuales no es posible en local y hay que procesarlo en un servidor. ¿Quieres continuar?",
+			"yes": "Convertir en el servidor",
+			"no": "Cancelar conversión",
+			"dont_show_again": "No volver a mostrar"
+		},
+		"slow_conversion": {
+			"title": "La conversión puede tardar un rato",
+			"device_body": "Puede que tu dispositivo sea lento convirtiendo '{filename}' en local. Puedes seguir intentándolo en local, pero seguramente te irá mejor si cambias a la conversión en el servidor.",
+			"timeout_body": "La conversión de '{filename}' está tardando más de lo esperado. Puedes seguir esperando o probar a convertirlo en el servidor.",
+			"continue": "Seguir en local",
+			"switch": "Seguir en el servidor"
 		},
 		"panel": {
 			"convert_all": "Convertir todo",
-			"download_all": "Comprimir todo",
+			"stop": "Detener todo",
+			"stopping": "Deteniendo las conversiones…",
+			"clear": {
+				"text": "Limpiar",
+				"files": "Quitar archivos",
+				"completed": "Quitar completados",
+				"failed": "Quitar fallidos",
+				"all": "Quitar todo"
+			},
+			"download_all": "Descargar todo",
+			"download_all_toast": "Comprimiendo {count} archivos ({size} MB) para descargarlos. Puede tardar un rato si son grandes (en ese caso se pueden descargar por streaming).",
 			"remove_all": "Quitar todos los archivos",
 			"set_all_to": "Cambiar todos a",
-			"na": "N/A"
+			"na": "N/D"
 		},
 		"dropdown": {
 			"audio": "Audio",
@@ -67,61 +108,207 @@
 			"image": "Imagen",
 			"placeholder": "Buscar formato",
 			"no_formats": "No hay formatos disponibles",
-			"no_results": "Ningún formato coincide con su búsqueda"
+			"no_results": "Ningún formato coincide con tu búsqueda",
+			"fallback": "Se ha producido un error al cargar las categorías y los formatos disponibles; se muestran todos.",
+			"disabled": {
+				"no_converter": "No hay ningún convertidor compatible para pasar de {from} a {to}.",
+				"vertd_size_limit": "Este archivo no se puede convertir a este formato porque es demasiado grande para el servidor vertd seleccionado."
+			}
+		},
+		"settings": {
+			"settings": "Ajustes",
+			"title": "Ajustes de conversión",
+			"badge": {
+				"text": "BETA"
+			},
+			"description": "Editando los ajustes de conversión de:",
+			"all_files": "todos los archivos",
+			"file_id": "ID del archivo: {id}",
+			"engines": {
+				"auto": "Automático",
+				"magick_x64": "64 bits",
+				"magick_x86": "32 bits",
+				"ffmpeg_mt": "Multihilo",
+				"ffmpeg_st": "Un solo hilo"
+			},
+			"cancel": "Cancelar",
+			"apply": "Aplicar",
+			"none": "No hay ajustes disponibles para este formato.",
+			"tabs": {
+				"converter": "Convertidor",
+				"general": "General",
+				"video": "Vídeo",
+				"audio": "Audio",
+				"image": "Imagen"
+			},
+			"image": {
+				"resolution": {
+					"label": "Resolución",
+					"placeholder": "p. ej. 1920x1080, 1280x720"
+				},
+				"quality": {
+					"label": "Calidad (%)",
+					"placeholder": "p. ej. 75, 90, 100"
+				},
+				"depth": {
+					"label": "Profundidad de color (bits)",
+					"placeholder": "p. ej. 8, 16, 32"
+				},
+				"color_space": "Espacio de color",
+				"transparency": "Transparencia",
+				"single_size": "Imagen de un solo tamaño",
+				"vectorize": {
+					"detail": "Nivel de detalle de la vectorización",
+					"detail_bw": "Blanco y negro",
+					"detail_poster": "Póster (colores planos)",
+					"detail_photo": "Foto (degradados)",
+					"optimize": "Optimizar SVG"
+				},
+				"width": {
+					"label": "Ancho",
+					"placeholder": "p. ej. 1920, 1280"
+				},
+				"height": {
+					"label": "Alto",
+					"placeholder": "p. ej. 1080, 720"
+				},
+				"resize_mode": {
+					"label": "Modo de redimensionado",
+					"contain": "Contener (ajustar dentro del área)",
+					"cover": "Cubrir (rellenar el área)",
+					"stretch": "Estirar"
+				}
+			},
+			"audio": {
+				"bitrate": {
+					"label": "Tasa de bits (kbps)",
+					"placeholder": "p. ej. 128, 192, 320"
+				},
+				"sample_rate": {
+					"label": "Frecuencia de muestreo (Hz)",
+					"placeholder": "p. ej. 44100, 48000"
+				},
+				"channels": {
+					"label": "Canales de audio",
+					"placeholder": "p. ej. 1 (mono), 2 (estéreo)"
+				}
+			},
+			"video": {
+				"quality": "Calidad",
+				"metadata": "Metadatos",
+				"speed": {
+					"title": "Velocidad de conversión",
+					"description": "Este ajuste no se aplica si eliges manualmente la tasa de bits o la resolución más abajo (es decir, cualquier opción distinta de \"Automático\").",
+					"very_slow": "Máxima calidad (la más lenta)",
+					"slower": "Calidad más alta (más lenta)",
+					"slow": "Calidad alta (lenta)",
+					"medium": "Calidad media (normal)",
+					"fast": "Calidad más baja (más rápida)",
+					"ultra_fast": "Mínima calidad (la más rápida)"
+				},
+				"local_speed": {
+					"title": "Velocidad de conversión",
+					"description": "Controla el preset del codificador del convertidor FFmpeg local. La conversión de vídeo en local es muy lenta y los ajustes de más calidad pueden tardar mucho. Este ajuste no se aplica si eliges manualmente la tasa de bits del vídeo.",
+					"very_slow": "Máxima calidad (muy lenta)",
+					"slower": "Calidad más alta (más lenta)",
+					"slow": "Calidad alta (lenta)",
+					"medium": "Calidad media (normal)",
+					"fast": "Calidad más baja (más rápida)",
+					"ultra_fast": "Mínima calidad (la más rápida)"
+				},
+				"fps": {
+					"label": "Fotogramas por segundo (FPS)",
+					"placeholder": "p. ej. 24, 30, 60"
+				},
+				"resolution": {
+					"label": "Resolución",
+					"placeholder": "p. ej. 1920x1080, 1280x720"
+				},
+				"bitrate": {
+					"video": "Tasa de bits del vídeo (kbps)",
+					"audio": "Tasa de bits del audio (kbps)",
+					"video_placeholder": "p. ej. 1000, 2000, 4000",
+					"audio_placeholder": "p. ej. 128, 192, 320"
+				},
+				"sample_rate": {
+					"label": "Frecuencia de muestreo del audio (Hz)",
+					"placeholder": "p. ej. 44100, 48000"
+				},
+				"codec": {
+					"video": "Códec de vídeo",
+					"audio": "Códec de audio"
+				},
+				"audioChannels": {
+					"label": "Canales de audio",
+					"placeholder": "p. ej. 1 (mono), 2 (estéreo)"
+				}
+			},
+			"document": {
+				"something": "Algo"
+			},
+			"common": {
+				"metadata": "Metadatos",
+				"auto": "Automático",
+				"custom": "Personalizado"
+			}
 		},
 		"tooltips": {
-			"unknown_file": "Formato de archivo desconocido",
-			"audio_file": "Audio",
-			"video_file": "Vídeo",
+			"unknown_file": "Tipo de archivo desconocido",
+			"audio_file": "Archivo de audio",
+			"video_file": "Archivo de vídeo",
 			"document_file": "Documento",
 			"image_file": "Imagen",
+			"archive_file": "Archivo comprimido",
 			"convert_file": "Convertir este archivo",
-			"download_file": "Descargar este archivo"
+			"download_file": "Descargar este archivo",
+			"converter_initializing": "Se están descargando las herramientas de conversión de {type}. Esto solo pasa una vez y no debería tardar mucho."
 		},
 		"errors": {
 			"cant_convert": "No podemos convertir este archivo.",
-			"unsupported_format": "Solo aceptamos imágenes, vídeos, audios y documentos.",
-			"worker_downloading": "El convertidor {type} se está inicializando actualmente, espere unos momentos.",
-			"worker_error": "El convertidor {type} tuvo un error durante la inicialización, inténtelo nuevamente más tarde.",
-			"worker_timeout": "El convertidor {type} está tardando más de lo esperado en inicializarse. Espere unos momentos más o actualice la página.",
+			"converter_fallback": {
+				"title": "¿Cambiar de convertidor?",
+				"body": "No se ha podido convertir '{filename}'. ¿Quieres probar con el siguiente convertidor compatible, '{converter}'?",
+				"yes": "Siguiente convertidor",
+				"no": "Cancelar conversión",
+				"all_failed": "Han fallado todos los convertidores compatibles con '{filename}'. Se ha cancelado la conversión."
+			},
+			"unsupported_format": "Solo se admiten imágenes, vídeos, audios y documentos",
+			"format_output_only": "Por ahora, este formato solo se puede usar como salida (para convertir a él), no como entrada.",
+			"worker_downloading": "El convertidor de {type} se está descargando o inicializando; espera unos momentos.",
+			"worker_error": "El convertidor de {type} ha tenido un error al inicializarse; inténtalo de nuevo más tarde.",
+			"worker_timeout": "El convertidor de {type} está tardando más de lo esperado en inicializarse; espera un poco más o recarga la página.",
 			"audio": "audio",
-			"doc": "documento",
-			"image": "imagen",
-			"format_output_only": "Actualmente, este formato solo se puede utilizar como salida (convertido a), no como entrada.",
+			"archive": "archivos comprimidos",
+			"doc": "documentos",
+			"image": "imágenes",
+			"video": "vídeo",
+			"unknown": "tipo desconocido",
 			"vertd": {
-				"details": {
-					"view": "Ver detalles del error",
-					"body": "Si pulsas enviar, <b>tu vídeo también se adjuntará</b> junto con el registro de errores, que siempre se nos envía para su revisión. La siguiente información es el registro que recibimos automáticamente:",
-					"footer": "Esta información solo se utilizará para solucionar problemas y nunca se compartirá. Consulte nuestra [privacy_link]política de privacidad[/privacy_link] para obtener más detalles.",
-					"job_id": "<b>ID de la tarea:</b> {jobId}",
-					"from": "<b>Desde formato:</b> {from}",
-					"to": "<b>Para formatear:</b> {to}",
-					"error_message": "<b>Mensaje de error:</b> [view_link]Ver registros de errores[/view_link]",
-					"close": "Cerrar"
-				},
+				"server": "¿qué estás haciendo...? ¡se supone que tienes que ejecutar el servidor vertd!",
+				"not_found": "No se ha encontrado la instancia de vertd para empezar la conversión del vídeo. ¿Seguro que la URL de la instancia está bien configurada?",
+				"ratelimit": "La conversión de tu vídeo, '{filename}', ha fallado varias veces. Para no sobrecargar el servidor, se han bloqueado temporalmente los nuevos intentos de conversión de este archivo. Inténtalo de nuevo más tarde.",
+				"file_too_large": "El archivo '{filename}' ocupa <b>{fileSize}</b>, pero el servidor vertd seleccionado solo admite archivos de hasta <b>{limit}</b>.\nPrueba con un archivo más pequeño u otro formato, o cambia de servidor vertd en Ajustes.",
+				"failed_to_keep": "No se ha podido conservar el vídeo en el servidor: {error}",
+				"retry": "Ha fallado la conversión de '{filename}', así que se está reintentando con otros ajustes. Puede tardar más de lo normal.",
 				"generic": {
-					"body": "Se produjo un error al intentar convertir su video. ¿Le gustaría enviar este video a los desarrolladores para ayudar a corregir este error? Sólo se enviará su archivo de vídeo. No se cargarán identificadores.",
+					"title": "Error en la conversión del vídeo",
 					"view": "Ver detalles del error",
-					"title": "Error de conversión de vídeo",
+					"body": "Se ha producido un error al intentar convertir tu vídeo. ¿Quieres enviar el vídeo a los desarrolladores para ayudarles a corregir el fallo? Solo se enviará el archivo de vídeo, sin ningún dato que te identifique.",
 					"yes": "Enviar vídeo",
 					"no": "No enviar"
 				},
-				"failed_to_keep": "No se pudo mantener el video en el servidor: {error}",
-				"ratelimit": "La conversión de tu vídeo, {filename}, ha fallado varias veces. Para evitar la sobrecarga del servidor, se han bloqueado temporalmente los nuevos intentos de conversión de este archivo. Inténtalo de nuevo más tarde."
+				"details": {
+					"view": "Ver detalles del error",
+					"body": "Si pulsas enviar, <b>también se adjuntará tu vídeo</b> junto con el registro de errores, que siempre se nos envía para revisarlo. Este es el registro que recibimos automáticamente:",
+					"footer": "Esta información solo se usará para solucionar problemas y nunca se compartirá. Consulta nuestra [privacy_link]política de privacidad[/privacy_link] para más detalles.",
+					"close": "Cerrar",
+					"job_id": "<b>ID de la tarea:</b> {jobId}",
+					"from": "<b>Formato de origen:</b> {from}",
+					"to": "<b>Formato de destino:</b> {to}",
+					"error_message": "<b>Mensaje de error:</b> [view_link]Ver registros de errores[/view_link]"
+				}
 			}
-		},
-		"archive_file": {
-			"audio": "audio",
-			"detected": "Se han detectado archivos de tipo {type} en {filename}.",
-			"doc": "documento",
-			"extract": "Extraer archivo",
-			"extract_error": "Error al extraer {filename}: {error}",
-			"extracted": "Se han extraído {extract_count} archivos de {filename}. Se han ignorado {ignore_count} elementos.",
-			"extracting": "Archivo detectado: {filename}",
-			"image": "imagen",
-			"video": "video"
-		},
-		"large_file_warning": "Debido a limitaciones del navegador/dispositivo, la conversión de video a audio está deshabilitada para este archivo ya que su tamaño supera {limit}GB. Recomendamos utilizar Firefox o Safari para archivos de este tamaño ya que tienen menos limitaciones."
+		}
 	},
 	"settings": {
 		"title": "Ajustes",
@@ -130,110 +317,188 @@
 		},
 		"appearance": {
 			"title": "Apariencia",
+			"brightness": {
+				"theme": "Tema",
+				"description": "¿Prefieres un fogonazo de sol o una noche tranquila y solitaria?"
+			},
 			"light": "Claro",
 			"dark": "Oscuro",
-			"enable": "Activar",
-			"disable": "Desactivar",
 			"effect": {
 				"settings": "Efectos",
-				"description": "¿Prefieres efectos en la interfaz o una experiencia más estática?"
+				"description": "¿Prefieres efectos vistosos o una experiencia más estática?"
 			},
+			"enable": "Activar",
+			"disable": "Desactivar",
 			"language": {
-				"title": "Lenguaje",
-				"description": "Selecciona el lenguaje que prefieres usar para la interfaz de VERT."
+				"title": "Idioma",
+				"description": "Elige el idioma que prefieres para la interfaz de VERT."
 			}
 		},
 		"conversion": {
 			"title": "Conversión",
-			"advanced_settings": "Configuraciones avanzadas",
+			"advanced_settings": "Ajustes avanzados",
+			"filename": {
+				"format": "Formato del nombre de archivo",
+				"description": "Determina el nombre del archivo al descargarlo, <b>sin incluir la extensión.</b> Puedes usar estas plantillas en el formato, que se sustituirán por la información correspondiente: <b>%name%</b> para el nombre original del archivo, <b>%extension%</b> para la extensión original, <b>%datetime%</b> para la marca de tiempo completa en ISO 8601, <b>%date%</b> para la fecha, <b>%time%</b> para la hora y <b>%unix%</b> para la marca de tiempo Unix.",
+				"placeholder": "VERT_%name%"
+			},
+			"file_type_detection": {
+				"label": "Detección del tipo de archivo",
+				"description": "Detecta el formato real de un archivo a partir de su contenido en lugar de fiarse de la extensión. Ayuda con archivos mal renombrados, pero puede cambiar el formato de archivos a los que pusiste ese nombre a propósito.",
+				"enable": "Activar",
+				"disable": "Desactivar"
+			},
 			"default_format": {
-				"image": "Imágenes",
-				"audio": "Audio",
-				"document": "Documentos",
+				"label": "Formato de conversión predeterminado",
 				"enable": "Activar",
 				"disable": "Desactivar",
-				"label": "Formato de conversión predeterminado",
-				"description": "Esto cambiará el formato predeterminado seleccionado cuando subes un archivo de este tipo.",
-				"video": "Vídeos"
+				"description": "Cambia el formato que se selecciona por defecto al subir un archivo de este tipo.",
+				"image": "Imágenes",
+				"video": "Vídeos",
+				"audio": "Audio",
+				"document": "Documentos"
 			},
 			"metadata": {
 				"label": "Metadatos del archivo",
-				"description": "Esto cambia si los metadatos (EXIF, información de la canción, etc.) del archivo original se conservan en los archivos convertidos.",
-				"keep": "Mantener",
+				"description": "Elige si los metadatos del archivo original (EXIF, información de la canción, etc.) se conservan en los archivos convertidos.",
+				"keep": "Conservar",
 				"remove": "Eliminar"
 			},
 			"quality": {
 				"label": "Calidad de la conversión",
-				"description": "Esto cambia la calidad por defecto de los archivos convertidos (en su categoría). Valores más altos pueden resultar en tiempos de conversión y tamaños de archivo más largos.",
-				"video": "Esto cambia la calidad por defecto de los vídeos convertidos. Valores más altos pueden resultar en tiempos de conversión y tamaños de archivo más largos.",
+				"description": "Cambia la calidad por defecto de los archivos convertidos (según su categoría). Los valores más altos pueden alargar la conversión y aumentar el tamaño del archivo.",
+				"video": "Cambia la calidad por defecto de los vídeos convertidos. Los valores más altos pueden alargar la conversión y aumentar el tamaño del archivo.",
 				"images": "Imagen (%)"
-			},
-			"filename": {
-				"description": "Esto va a determinar el nombre del archivo al ser descargado <b>sin incluir la extensión</b>. Puedes poner las siguientes plantillas en el formato, las cuales serán reemplazadas con la información que les corresponde: <b>%name%</b> para el nombre original, <b>%extension%</b> para la extensión original del archivo y <b>%date%</b> para la fecha de cuando el archivo fue convertido.",
-				"format": "Formato del nombre de archivo",
-				"placeholder": "VERT_%name%"
 			}
 		},
 		"vertd": {
-			"title": "Conversión de vídeo",
+			"title": "Servidor de conversión de vídeo",
 			"status": "estado:",
 			"loading": "cargando...",
-			"available": "disponible, id del commit {commitId}",
-			"unavailable": "no disponible (¿has comprobado la url?)",
+			"available": "disponible",
+			"unavailable": "no disponible (¿la URL es correcta?)",
+			"info": "límite de tamaño: {sizeLimit}, ID del commit: {commitId}",
 			"description": {
-				"main": "<code>vertd</code> es un proyecto que actúa como un servidor intermediario (\"wrapper\") para FFmpeg. Permite convertir vídeos sin dejar de lado la conveniente interfaz web de VERT y, a la vez, aprovecha la potencia de tu GPU para hacerlo lo más rápido posible.",
-				"info": "Alojamos una instancia pública para tu conveniencia, pero es bastante fácil alojar una propia en tu PC o servidor si sabes lo que estás haciendo. Puedes descargar los binarios del servidor [vertd_link]aquí[/vertd_link]. ¡El proceso de instalación será más fácil en el futuro, así que mantente atento!"
+				"main": "VERT convierte los vídeos de forma segura en local, en tu navegador; sin embargo, algunas conversiones concretas pueden necesitar conectarse a un servidor <code>vertd</code>. <code>vertd</code> te permite convertir vídeos con la GPU del servidor y sin los límites de tu navegador, sin renunciar a la comodidad de la interfaz web de VERT.",
+				"info": "Tenemos un servidor público de vertd para tu comodidad, pero es bastante fácil montar el tuyo en tu PC o servidor si sabes lo que haces.",
+				"more": "[vertd_link]Más información[/vertd_link]"
 			},
 			"instance": {
-				"custom": "Personalizado",
 				"label": "Instancia",
 				"url_placeholder": "Ejemplo: http://localhost:24153",
 				"auto": "Automático (recomendado)",
 				"eu": "Falkenstein, Alemania",
-				"us": "Washington, EE. UU."
+				"us": "Washington, EE. UU.",
+				"custom": "Personalizado"
+			},
+			"custom_headers": {
+				"label": "Cabeceras personalizadas",
+				"description": "Añade cabeceras personalizadas que se enviarán en cada petición a la instancia de vertd, por ejemplo para autenticarte (una por línea).",
+				"placeholder": "Header-Name: Header Value"
 			},
 			"conversion_speed": {
-				"speeds": {
-					"very_slow": "Extremadamente lento",
-					"slower": "Muy lento",
-					"slow": "Lento",
-					"medium": "Medio",
-					"fast": "Rápido",
-					"ultra_fast": "Súper rápido"
-				},
 				"label": "Velocidad de conversión",
-				"description": "Esto describe el equilibrio entre velocidad y calidad. Velocidades más rápidas resultarán en una calidad más baja, pero harán el trabajo más rápido."
+				"description": "Elige el equilibrio entre velocidad y calidad. Las velocidades más rápidas dan menos calidad, pero terminan antes.",
+				"speeds": {
+					"very_slow": "Muy lenta",
+					"slower": "Bastante lenta",
+					"slow": "Lenta",
+					"medium": "Media",
+					"fast": "Rápida",
+					"ultra_fast": "Ultrarrápida"
+				}
 			}
 		},
 		"privacy": {
-			"title": "Privacidad",
+			"title": "Privacidad y datos",
 			"plausible": {
 				"title": "Analíticas de Plausible",
-				"description": "Usamos [plausible_link]Plausible[/plausible_link], una herramienta de analíticas orientada a la privacidad para recopilar estadísticas completamente anónimas. Toda la información que recopilamos es anonimizada y agregada, y en ningún momento se envía ni se almacena información que permita identificarte. Puedes ver las estadísticas [analytics_link]aquí[/analytics_link] y excluirte de ellas a continuación:",
+				"description": "Usamos [plausible_link]Plausible[/plausible_link], una herramienta de analíticas centrada en la privacidad, para recopilar estadísticas completamente anónimas. Todos los datos se anonimizan y agregan, y nunca se envía ni se guarda información que permita identificarte. Puedes ver las estadísticas [analytics_link]aquí[/analytics_link] y desactivarlas a continuación.",
 				"opt_in": "Participar",
 				"opt_out": "No participar"
 			},
 			"cache": {
-				"title": "Administración de caché",
-				"description": "Guardamos en caché los archivos del convertidor en su navegador para que no tenga que volver a descargarlos cada vez, mejorando el rendimiento y reduciendo el uso de datos.",
+				"title": "Gestión de la caché",
+				"description": "Guardamos en caché los archivos de los convertidores en tu navegador para que no tengas que volver a descargarlos cada vez, lo que mejora el rendimiento y reduce el consumo de datos.",
 				"refresh_cache": "Actualizar caché",
 				"clear_cache": "Borrar caché",
 				"files_cached": "{size} ({count} archivos)",
 				"loading_cache": "Cargando...",
 				"total_size": "Tamaño total",
 				"files_cached_label": "Archivos en caché",
-				"cache_cleared": "¡Caché borrada exitosamente!",
-				"cache_clear_error": "No se pudo borrar el caché."
+				"cache_cleared": "¡Caché borrada correctamente!",
+				"cache_clear_error": "No se ha podido borrar la caché."
 			},
 			"site_data": {
 				"title": "Gestión de datos del sitio",
-				"description": "Borra todos los datos del sitio, incluidos los ajustes y los archivos en caché, restableciendo VERT a su estado predeterminado y recargando la página.",
+				"description": "Borra todos los datos del sitio, incluidos los ajustes y los archivos en caché, para devolver VERT a su estado inicial y recargar la página.",
 				"clear_all_data": "Borrar todos los datos del sitio",
 				"clear_all_data_confirm_title": "¿Borrar todos los datos del sitio?",
-				"clear_all_data_confirm": "Esto restablecerá todos los ajustes y la caché; después se recargará la página. Esta acción no se puede deshacer.",
+				"clear_all_data_confirm": "Se restablecerán todos los ajustes y la caché, y después se recargará la página. Esta acción no se puede deshacer.",
 				"clear_all_data_cancel": "Cancelar",
 				"all_data_cleared": "¡Se han borrado todos los datos del sitio! Recargando la página...",
 				"all_data_clear_error": "No se han podido borrar todos los datos del sitio."
+			},
+			"debug_link": "Herramientas de depuración"
+		},
+		"debug": {
+			"title": "Depuración",
+			"logs": {
+				"title": "Registros",
+				"search_placeholder": "Buscar en los registros...",
+				"count": "{count} entradas",
+				"empty": "No hay registros que mostrar",
+				"refresh": "Actualizar",
+				"clear": "Borrar",
+				"cleared": "¡Registros borrados!",
+				"levels": {
+					"all": "Todos los niveles",
+					"log": "Log",
+					"error": "Error"
+				}
+			},
+			"system": {
+				"title": "Información del sistema",
+				"cores": "Núcleos de CPU",
+				"memory": "Memoria del dispositivo",
+				"platform": "Plataforma",
+				"screen": "Pantalla",
+				"environment": "Entorno",
+				"external_requests": "Peticiones externas",
+				"enabled": "Activado",
+				"disabled": "Desactivado"
+			},
+			"converters": {
+				"title": "Convertidores",
+				"formats": "Formatos",
+				"statuses": {
+					"idle": "Sin inicializar",
+					"downloading": "Descargando",
+					"initializing": "Inicializando",
+					"ready": "Listo",
+					"partially_ready": "Parcialmente listo",
+					"error": "Error"
+				}
+			},
+			"storage": {
+				"registration": "Service worker",
+				"registered": "Registrado",
+				"controller": "Controlador del SW",
+				"controlled": "Activo",
+				"cache_size": "Tamaño de la caché",
+				"cache_files": "Archivos en caché",
+				"quota_used": "Almacenamiento usado",
+				"quota_available": "Disponible"
+			},
+			"tools": {
+				"title": "Herramientas de depuración",
+				"report_title": "Informe de errores",
+				"report_description": "Junta la información del sistema con tus registros para compartirla con los desarrolladores y ayudarles a depurar. Puede incluir nombres de archivo, formatos y otra información sobre tus conversiones.",
+				"copy_report": "Copiar informe",
+				"download_report": "Descargar informe",
+				"report_copied": "¡Informe copiado al portapapeles!",
+				"report_copy_error": "No se ha podido copiar el informe.",
+				"report_downloaded": "¡Informe descargado!"
 			}
 		}
 	},
@@ -241,18 +506,18 @@
 		"title": "Acerca de",
 		"why": {
 			"title": "¿Por qué VERT?",
-			"description": "<b>Los conversores de archivos siempre nos han decepcionado.</b> Son feos, están llenos de anuncios y, lo más importante, son lentos. Decidimos solucionar este problema de una vez por todas creando una alternativa que resuelve todo eso, y más.<br/><br/>Todos los archivos (exceptuando vídeos) se convierten directamente en tu dispositivo; esto significa que no hay demoras por subir o bajar archivos de un servidor, y nunca tenemos acceso a los archivos que conviertes.<br/><br/>Los vídeos se suben a nuestro servidor ultra rápido equipado con una RTX 4000 Ada. Tus vídeos permanecen allí durante una hora si no los conviertes. Si los conviertes, el archivo se guarda durante una hora, o hasta que lo descargues. Luego, el archivo se elimina del servidor."
+			"description": "<b>Los convertidores de archivos siempre nos han decepcionado.</b> Son feos, están llenos de anuncios y, sobre todo, son lentos. Decidimos solucionarlo de una vez por todas creando una alternativa que resuelve todos esos problemas, y más.<br/><br/>Siempre que se puede, los archivos se convierten por completo en tu dispositivo; así no hay esperas por subir y bajar archivos de un servidor, y nunca podemos ver los archivos que conviertes.<br/><br/>Si tu navegador no permite hacer la conversión en local, los vídeos se suben a nuestro servidor ultrarrápido con una RTX 4000 Ada. Tus vídeos se quedan allí una hora si no los conviertes. Si los conviertes, el vídeo se queda en el servidor una hora o hasta que termines de descargarlo. Después se borra de nuestro servidor.<br><br>Lee nuestra [privacy_link]política de privacidad[/privacy_link] para saber más sobre cómo tratamos los pocos datos que manejamos."
 		},
 		"sponsors": {
 			"title": "Patrocinadores",
-			"description": "¿Quieres apoyarnos? Contacta a un desarrollador en el servidor de [discord_link]Discord[/discord_link] o envía un correo a",
-			"email_copied": "¡Email copiado al portapapeles!"
+			"description": "¿Quieres apoyarnos? Contacta con un desarrollador en el servidor de [discord_link]Discord[/discord_link] o envía un correo a",
+			"email_copied": "¡Correo copiado al portapapeles!"
 		},
 		"resources": {
 			"title": "Recursos",
 			"discord": "Discord",
-			"source": "Fuente",
-			"email": "Email"
+			"source": "Código fuente",
+			"email": "Correo"
 		},
 		"donate": {
 			"title": "Donar a VERT",
@@ -263,85 +528,114 @@
 			"pay_now": "Pagar ahora",
 			"donate_amount": "Donar ${amount} USD",
 			"thank_you": "¡Gracias por tu donación!",
-			"payment_failed": "Pago fallido: {message}{period} No se ha efectuado ningún cargo.",
-			"donation_error": "Ha ocurrido un error al procesar tu donación. Por favor, inténtalo de nuevo más tarde.",
-			"payment_error": "Ha ocurrido un error al obtener los detalles del pago. Por favor, inténtalo de nuevo más tarde.",
-			"donation_notice_official": "Sus donaciones aquí van a la instancia oficial de VERT (vert.sh) y ayudan a apoyar el desarrollo del proyecto.",
-			"donation_notice_unofficial": "Sus donaciones aquí van al operador de esta instancia VERT. \nSi desea apoyar a los desarrolladores oficiales de VERT, visite [official_link]vert.sh[/official_link] en su lugar."
+			"payment_failed": "Pago fallido: {message}{period} No se te ha cobrado nada.",
+			"donation_error": "Se ha producido un error al procesar tu donación. Inténtalo de nuevo más tarde.",
+			"payment_error": "Se ha producido un error al obtener los detalles del pago. Inténtalo de nuevo más tarde.",
+			"donation_notice_official": "Tus donaciones aquí van a la instancia oficial de VERT (vert.sh) y ayudan a mantener el desarrollo del proyecto.",
+			"donation_notice_unofficial": "Tus donaciones aquí van a quien gestiona esta instancia de VERT. Si quieres apoyar a los desarrolladores oficiales de VERT, visita [official_link]vert.sh[/official_link]."
 		},
 		"credits": {
 			"title": "Créditos",
-			"contact_team": "Si te gustaría contactar al equipo de desarrollo, por favor usa el email que se encuentra en la tarjeta de \"Recursos\".",
+			"contact_team": "Si quieres contactar con el equipo de VERT, usa el correo que aparece en la tarjeta \"Recursos\".",
 			"notable_contributors": "Colaboradores destacados",
-			"notable_description": "Queremos dar las gracias a las siguientes personas por sus importantes contribuciones a VERT.",
-			"github_contributors": "Contribuidores de GitHub",
-			"github_description": "¡Muchas gracias a todos los que han contribuido! [github_link]¿Quieres contribuir también?[/github_link]",
-			"no_contributors": "Parece que nadie ha contribuido todavía... [contribute_link]¡Sé el primero en hacerlo![/contribute_link]",
+			"notable_description": "Queremos dar las gracias a estas personas por sus grandes contribuciones a VERT.",
+			"github_contributors": "Colaboradores de GitHub",
+			"github_description": "¡Muchas gracias a todas estas personas por echar una mano! [github_link]¿Quieres ayudar tú también?[/github_link]",
+			"no_contributors": "Parece que nadie ha contribuido todavía... [contribute_link]¡sé la primera persona en hacerlo![/contribute_link]",
 			"libraries": "Librerías",
-			"libraries_description": "Muchas gracias a FFmpeg (audio, vídeo), ImageMagick (imágenes) y Pandoc (documentos) por mantener librerías excelentes por tantos años. VERT depende de ellas para proporcionar tus conversiones.",
+			"libraries_description": "Muchas gracias a Mediabunny (vídeo), FFmpeg (audio, vídeo), ImageMagick (imágenes) y Pandoc (documentos) por mantener librerías tan buenas durante tantos años. VERT depende de ellas para hacer tus conversiones.",
 			"roles": {
-				"lead_developer": "Líder de desarrollo; implementación del backend de conversión e interfaz",
-				"developer": "Desarrollador; implementación de la interfaz",
-				"designer": "Diseñador; UX, branding y marketing",
-				"docker_ci": "Mantenimiento del soporte para Docker y CI",
-				"former_cofounder": "Excofundador; diseñador"
+				"maddie": "Desarrollo; infraestructura, backend de conversión e implementación de la interfaz",
+				"maya": "Desarrollo; backend de conversión e implementación de la interfaz",
+				"eva": "Desarrollo; infraestructura",
+				"liam": "Diseño; UX, imagen de marca y marketing",
+				"azure": "Mantenimiento del soporte para Docker y CI",
+				"realmy": "Cofundó VERT y se encargó del diseño"
 			}
 		},
 		"errors": {
-			"github_contributors": "Ocurrió un error mientras se obtenían los contribuidores de GitHub."
+			"github_contributors": "Error al obtener los colaboradores de GitHub"
 		}
 	},
 	"workers": {
 		"errors": {
-			"general": "Ocurrió un error mientras se convertía {file}: {message}",
-			"cancel": "Error al cancelar la conversión para {file}: {message}",
-			"magick": "Ocurrió un error en el módulo de Magick, la conversión de imágenes puede que no funcione correctamente.",
-			"ffmpeg": "No se pudo cargar FFmpeg, algunas funciones podrían no funcionar.",
-			"no_audio": "No se encontró una pista de audio.",
-			"invalid_rate": "La tasa de muestreo especificada no es válida: {rate}Hz",
-			"file_too_large": "Este archivo supera el límite de {limit}GB del navegador/dispositivo. Prueba con Firefox o Safari para convertir archivos de este tamaño, ya que suelen tener límites más altos.",
-			"pandoc": "Error al cargar el worker de Pandoc, es posible que la conversión de documentos no funcione como se espera."
+			"general": "Error al convertir '{file}': {message}",
+			"cancel": "Error al cancelar la conversión de '{file}': {message}",
+			"magick": "Error en el worker de Magick; puede que la conversión de imágenes no funcione como debería.",
+			"vips": "Error en el worker de libvips; puede que la conversión de imágenes no funcione como debería.",
+			"vectorizer": "Error en el worker del vectorizador; puede que la vectorización de imágenes no funcione como debería.",
+			"ffmpeg": "Error al cargar FFmpeg; puede que algunas funciones no vayan como deberían.",
+			"spessasynth": "Error en el convertidor de MIDI / SoundFont; puede que algunas funciones no vayan como deberían.",
+			"pandoc": "Error al cargar el worker de Pandoc; puede que la conversión de documentos no funcione como debería.",
+			"mediabunny": {
+				"init": "Error al cargar Mediabunny; puede que la conversión de vídeo no funcione como debería.",
+				"webcodecs": "Este navegador no admite algunas API de WebCodecs; puede que la conversión de vídeo no funcione como debería.",
+				"discarded": "Mediabunny ha descartado {count} pista(s) de '{file}'. Consulta la consola del navegador para más detalles."
+			},
+			"no_audio": "No se ha encontrado ninguna pista de audio.",
+			"invalid_rate": "La frecuencia de muestreo indicada no es válida: {rate} Hz",
+			"invalid_channels": "El número de canales de audio no es válido: {channels}",
+			"ffmpeg_video_unsupported": "El convertidor FFmpeg local no puede codificar a {to}.",
+			"ffmpeg_video_no_audio_encoder": "El convertidor FFmpeg local no tiene ningún codificador de audio disponible para {to}.",
+			"file_too_large": "Este archivo supera el límite de {limit} GB del navegador o del dispositivo. Prueba con Firefox o Safari para convertir archivos así de grandes, ya que suelen tener límites más altos."
+		},
+		"warnings": {
+			"settings_change": "Se ha cambiado el ajuste '{setting}' de '{oldValue}' a '{newValue}' en '{file}' ({to}) para evitar que falle la conversión.",
+			"file_type_mismatch": "El archivo '{filename}' tiene la extensión {expected}, pero se ha detectado como {actual}. Esto puede causar problemas en la conversión."
+		},
+		"info": {
+			"magick_x64_unavailable": "Este navegador no admite ImageMagick de 64 bits, así que se usará la versión de 32 bits. Puede que las imágenes muy grandes no se conviertan.",
+			"ffmpeg_mt_unavailable": "FFmpeg multihilo no está disponible en este navegador, así que se usará la versión de un solo hilo. Las conversiones pueden ser más lentas."
+		},
+		"sw": {
+			"reload_success": "La página se ha recargado automáticamente para activar el aislamiento de origen cruzado (cross-origin isolation), necesario para algunas funciones.",
+			"reload_error": "La página se ha recargado automáticamente para activar el aislamiento de origen cruzado (cross-origin isolation), necesario para algunas funciones, pero no se ha podido activar. Puede que algunas funciones no vayan como deberían. Prueba a vaciar la caché del navegador (CTRL/CMD+MAYÚS+R) y recargar la página.",
+			"not_isolated": "El aislamiento de origen cruzado (cross-origin isolation), necesario para algunas funciones, no está activado. Puede que algunas funciones no vayan como deberían. Prueba a vaciar la caché del navegador (CTRL/CMD+MAYÚS+R) y recargar la página."
 		}
 	},
 	"privacy": {
-		"analytics": {
-			"description": "Utilizamos una instancia de Plausible autoalojada para obtener análisis totalmente anónimos y agregados. Plausible no utiliza cookies y cumple con las principales normativas de privacidad (GDPR, CCPA y PECR). Puedes desactivar el análisis de datos en la sección «Privacidad y datos» dentro de los [settings_link]ajustes[/settings_link] y leer más sobre las prácticas de privacidad de Plausible [plausible_link]aquí[/plausible_link].",
-			"title": "Analítica"
-		},
-		"contact": {
-			"description": "Si tiene cualquier duda, envíanos un correo a: [email_link]hello@vert.sh[/email_link]. Si estás utilizando una instancia de VERT de terceros, por favor, contacta con el administrador de dicha instancia en su lugar.",
-			"title": "Contacto"
-		},
-		"conversion_errors": {
-			"description": "Cuando la conversión de un vídeo falla, es posible que recopilemos algunos datos anónimos para ayudarnos a diagnosticar el problema. Estos datos pueden incluir:",
-			"footer": "Esta información se utiliza únicamente con el propósito de diagnosticar problemas de conversión. El archivo de vídeo real solo se recopilará si nos das tu permiso para ello, y únicamente se utilizará para la resolución de errores.",
-			"list_format_from": "Formato desde el que convertiste",
-			"list_format_to": "Formato desde el que convertiste",
-			"list_stderr": "La salida stderr de FFmpeg de tu tarea (mensaje de error)",
-			"list_job_id": "El ID de la tarea, que es el nombre de archivo anonimizado",
-			"list_video": "El archivo de vídeo real (si se otorga permiso explícito)",
-			"title": "Errores de conversión"
+		"title": "Política de privacidad",
+		"summary": {
+			"title": "Resumen",
+			"description": "La política de privacidad de VERT es muy sencilla: no recopilamos ni guardamos ningún dato sobre ti. No usamos cookies ni rastreadores, las analíticas son totalmente privadas y todas las conversiones (excepto los vídeos, cuando hace falta) se hacen en local, en tu navegador. Los vídeos convertidos en nuestros servidores se borran después de descargarlos o al cabo de una hora, salvo que nos des permiso explícito para guardarlos; en ese caso solo se usarán para solucionar problemas. VERT aloja su propia instancia de Coolify para la web y vertd (la conversión de vídeo en servidor), que se despliega automáticamente desde las ramas principales de nuestros repositorios de GitHub, y una instancia de Plausible para analíticas totalmente anónimas y agregadas. Usamos Stripe para procesar las donaciones, y puede recopilar algunos datos para prevenir el fraude.<br/><br/>Ten en cuenta que esto puede aplicarse solo a la instancia oficial de VERT en [vert_link]vert.sh[/vert_link]; las instancias de terceros pueden tratar tus datos de otra forma."
 		},
 		"conversions": {
-			"description": "La mayoría de las conversiones (imágenes, documentos, audio) se realizan de forma totalmente local en tu dispositivo mediante versiones WebAssembly de las herramientas pertinentes (por ejemplo: ImageMagick, Pandoc, FFmpeg). Esto significa que tus archivos nunca salen de tu dispositivo y nunca tendremos acceso a ellos.Las conversiones de vídeo se realizan en nuestros servidores porque requieren más potencia de procesamiento y aún no pueden hacerse de forma rápida en el navegador. Los vídeos que conviertas con VERT se eliminan tras ser descargados, o después de una hora, a menos que nos des permiso explícito para conservarlos durante más tiempo con el único fin de solucionar problemas.",
-			"title": "Conversiones"
+			"title": "Conversiones",
+			"description": "La mayoría de las conversiones (vídeo, imágenes, documentos, audio) se hacen totalmente en local, en tu dispositivo, con versiones WebAssembly de las herramientas correspondientes (p. ej. ImageMagick, Pandoc, FFmpeg) o con herramientas que usan las API integradas del navegador (p. ej. Mediabunny). Esto significa que tus archivos nunca salen de tu dispositivo y nunca tendremos acceso a ellos.<br/><br/>Siempre que se puede, los vídeos se convierten en local en tu navegador con Mediabunny; si no es posible, se convierten en nuestros servidores. Los vídeos que subes a nuestros servidores (con vertd) se borran cuando terminas de descargarlos o al cabo de una hora pase lo que pase, salvo que nos des permiso explícito para guardarlos más tiempo, solo para solucionar problemas."
 		},
 		"donations": {
-			"description": "Utilizamos Stripe en la página [about_link]sobre VERT[/about_link] para recibir donaciones. Stripe puede recopilar cierta información sobre el pago y el dispositivo para la prevención de fraudes, tal como se describe en [stripe_link]su documentación sobre la detección avanzada de fraudes[/stripe_link]. Las solicitudes de red externas a Stripe se posponen y solo se realizan después de que hagas clic en el botón para pagar.",
-			"title": "Donaciones"
+			"title": "Donaciones",
+			"description": "Usamos Stripe en la página [about_link]Acerca de[/about_link] para recibir donaciones. Stripe puede recopilar cierta información sobre el pago y el dispositivo para prevenir el fraude, como se explica en [stripe_link]su documentación sobre la detección avanzada de fraude[/stripe_link]. Las peticiones de red a Stripe se aplazan y solo se hacen después de que pulses el botón para pagar."
 		},
-		"last_updated": "Última actualización: 29/10/2025",
+		"conversion_errors": {
+			"title": "Errores de conversión",
+			"description": "Cuando falla una conversión de vídeo en el servidor (vertd), puede que recopilemos algunos datos anónimos para ayudarnos a diagnosticar el problema. Estos datos pueden incluir:",
+			"list_job_id": "El ID de la tarea, que es el nombre del archivo anonimizado",
+			"list_format_from": "El formato desde el que convertiste",
+			"list_format_to": "El formato al que convertiste",
+			"list_stderr": "La salida stderr de FFmpeg de tu tarea (mensaje de error)",
+			"list_video": "El propio archivo de vídeo (si nos das permiso explícito)",
+			"footer": "Esta información se usa únicamente para diagnosticar problemas de conversión. Solo recopilaremos el archivo de vídeo si nos das permiso para ello, y solo se usará para solucionar problemas."
+		},
+		"analytics": {
+			"title": "Analíticas",
+			"description": "Alojamos nuestra propia instancia de Plausible para obtener analíticas totalmente anónimas y agregadas. Plausible no usa cookies y cumple las principales normativas de privacidad (RGPD/CCPA/PECR). Puedes desactivar las analíticas en la sección \"Privacidad y datos\" de los [settings_link]ajustes[/settings_link] y leer más sobre las prácticas de privacidad de Plausible [plausible_link]aquí[/plausible_link]."
+		},
+		"debugging": {
+			"title": "Depuración",
+			"description": "Aparte de los fallos de conversión de vídeo en el servidor (vertd) y de las analíticas anónimas con Plausible, no recopilamos ningún otro dato por ningún motivo, tampoco para depurar. Como ya hemos dicho, los archivos de vídeo solo se guardan si nos das permiso explícito en las conversiones de vídeo en el servidor.<br><br>Si quieres informar de un error, puedes usar las \"Herramientas de depuración\" de la sección \"Privacidad y datos\" de los [settings_link]ajustes[/settings_link] para generar un informe con tus registros y un mínimo de información del sistema y del navegador, y enviarlo a los desarrolladores. Este informe puede incluir nombres de archivo, formatos y otra información sobre tus conversiones, pero usar estas herramientas no recopila ni envía ningún dato personal automáticamente."
+		},
 		"local_storage": {
-			"description": "Utilizamos el almacenamiento local de tu navegador para guardar tus ajustes, y el almacenamiento de sesión para guardar temporalmente la lista de colaboradores de GitHub en la sección «Sobre VERT», con el fin de reducir las solicitudes repetidas a la API de GitHub. No se almacenan ni transmiten datos personales.Las versiones WebAssembly de las herramientas de conversión que utilizamos (FFmpeg, ImageMagick, Pandoc) también se guardan localmente en tu navegador la primera vez que visitas la web, para que no tengas que volver a descargarlas en cada visita. No se almacenan ni transmiten datos personales. Puedes consultar o eliminar estos datos en cualquier momento en la sección \"Privacidad y datos\" dentro de los [settings_link]ajustes[/settings_link].",
-			"title": "Almacenamiento local"
+			"title": "Almacenamiento local",
+			"description": "Usamos el almacenamiento local de tu navegador para guardar tus ajustes. También usamos el almacenamiento de sesión para guardar temporalmente el límite de tamaño de archivo del servidor vertd elegido (si hace falta), para no repetir peticiones a la API, y la lista de colaboradores de GitHub de la sección \"Acerca de\", por el mismo motivo. No se guardan ni se envían datos personales.<br/><br/>Las versiones WebAssembly o de navegador de las herramientas de conversión que usamos (Mediabunny, FFmpeg, ImageMagick, Pandoc) también se guardan en tu navegador la primera vez que visitas la web, para que no tengas que volver a descargarlas en cada visita. No se guardan ni se envían datos personales. Puedes ver o borrar estos datos cuando quieras en la sección \"Privacidad y datos\" de los [settings_link]ajustes[/settings_link]."
 		},
-		"summary": {
-			"description": "La política de privacidad de VERT es muy sencilla: no recopilamos ni almacenamos ningún dato sobre ti. No utilizamos cookies ni rastreadores, las estadísticas son totalmente privadas y todas las conversiones (excepto los vídeos) se realizan localmente en tu navegador. Los vídeos se eliminan tras ser descargados, o después de una hora, a menos que nos des permiso explícito para conservarlos; en ese caso, solo se utilizarán para la resolución de problemas. VERT utiliza una instancia de Coolify autoalojada para el sitio web y vertd (para la conversión de vídeo), y una instancia de Plausible para análisis totalmente anónimos y agregados. Utilizamos Stripe para procesar las donaciones, que puede recopilar algunos datos para la prevención de fraudes.Ten en cuenta que esto solo se aplica a la instancia oficial de VERT en [vert_link]vert.sh[/vert_link]; las instancias de terceros pueden gestionar tus datos de forma diferente.",
-			"title": "Resumen"
+		"contact": {
+			"title": "Contacto",
+			"description": "Si tienes alguna pregunta, escríbenos a: [email_link]hello@vert.sh[/email_link]. Si usas una instancia de VERT de terceros, contacta con quien la gestiona."
 		},
-		"title": "Política de privacidad"
+		"last_updated": "Última actualización: 06/10/2026"
 	},
 	"toast": {
-		"insecure_context": "Estás visitando VERT en un contexto inseguro (por ejemplo, accediendo a través de HTTP en lugar de HTTPS). Es posible que algunas funciones no funcionen como se espera."
+		"insecure_context": "Estás visitando VERT en un contexto inseguro (por ejemplo, por HTTP en lugar de HTTPS). Puede que algunas funciones no vayan como deberían."
 	}
 }
