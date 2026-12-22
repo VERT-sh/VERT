@@ -1,0 +1,641 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"navbar": {
+		"upload": "Feltöltés",
+		"convert": "Konvertálás",
+		"settings": "Beállítások",
+		"about": "Rólunk",
+		"toggle_theme": "Téma váltása"
+	},
+	"footer": {
+		"copyright": "© {year} VERT.",
+		"source_code": "Forráskód",
+		"discord_server": "Discord-szerver",
+		"privacy_policy": "Adatvédelmi tájékoztató"
+	},
+	"upload": {
+		"title": "A fájlkonvertáló, amit imádni fogsz.",
+		"subtitle": "Minden fájlfeldolgozás az eszközödön történik. Nincs fájlméretkorlát, nincsenek hirdetések, és teljesen nyílt forráskódú.",
+		"uploader": {
+			"text": "Húzd ide a fájlokat, vagy kattints ide a {action} megkezdéséhez",
+			"convert": "konvertálás"
+		},
+		"cards": {
+			"title": "A VERT támogatja…",
+			"images": "Képek",
+			"audio": "Hang",
+			"documents": "Dokumentumok",
+			"video": "Videók",
+			"video_server_processing": "Helyben és szerveren is támogatott",
+			"local_supported": "Helyben támogatott",
+			"status": {
+				"text": "<b>Állapot:</b> {status}",
+				"ready": "kész",
+				"partially_ready": "részben kész",
+				"not_ready": "nem áll készen",
+				"not_initialized": "még nincs inicializálva",
+				"downloading": "letöltés…",
+				"initializing": "inicializálás…",
+				"unknown": "ismeretlen állapot"
+			},
+			"supported_formats": "Támogatott formátumok:"
+		},
+		"tooltip": {
+			"partial_support": "Ez a formátum csak {direction} használható.",
+			"direction_input": "bemeneti formátumként (forrásként)",
+			"direction_output": "kimeneti formátumként (célként)",
+			"video_server_processing": "A VERT lehetőség szerint helyben, a böngésződben konvertálja a videókat. Egyes konvertálások szerveroldali feldolgozást igényelhetnek, itt megtudhatod, hogyan állíthatod be helyben."
+		}
+	},
+	"convert": {
+		"archive_file": {
+			"extract": "Archívum kibontása",
+			"extracted": "{extract_count} fájlt bontottunk ki a '{filename}' archívumból. {ignore_count} elemet figyelmen kívül hagytunk.",
+			"detected": "Észlelt fájltípus: {type} ('{filename}').",
+			"detected_sequence": "Észlelt szekvencia: {sequence} ('{filename}').",
+			"sequence_dash": "DASH média",
+			"audio": "hang",
+			"video": "videó",
+			"doc": "dokumentum",
+			"image": "kép",
+			"archive": "archívum",
+			"unknown": "ismeretlen",
+			"extract_error": "Hiba a '{filename}' kibontásakor: {error}",
+			"conversion_failed": "A '{filename}' archívumban lévő fájlok közül {count} fájlt nem sikerült konvertálni. További információért lásd az archívumban található '{reportName}' fájlt."
+		},
+		"image_sequence": {
+			"image_sequence": "Képszekvencia",
+			"individual_frames": "Különálló képkockák (ZIP)",
+			"fps": "FPS",
+			"transparency": "Átlátszóság"
+		},
+		"large_file_warning": "A böngésző és az eszköz korlátai miatt a videó hanggá konvertálása le van tiltva a '{filename}' fájlnál, mert nagyobb {limit} GB-nál. Az ilyen méretű fájlokhoz a Firefox vagy a Safari használatát javasoljuk, mivel ezek kevésbé korlátozottak.",
+		"external_warning": {
+			"title": "Külső szerver használata",
+			"text": "A '{filename}' fájl konvertálása a jelenlegi beállításokkal helyben nem támogatott, és szerveroldali feldolgozást igényel. Szeretnéd folytatni?",
+			"yes": "Konvertálás szerveren",
+			"no": "Konvertálás megszakítása",
+			"dont_show_again": "Többé ne jelenjen meg"
+		},
+		"slow_conversion": {
+			"title": "A konvertálás eltarthat egy ideig",
+			"device_body": "Az eszközöd lassan konvertálhatja helyben a '{filename}' fájlt. Folytathatod a helyi konvertálást, de talán jobban jársz, ha szerveres konvertálásra váltasz.",
+			"timeout_body": "A '{filename}' konvertálása a vártnál tovább tart. Folytathatod a várakozást, vagy megpróbálhatod helyette a szerveres konvertálást.",
+			"continue": "Folytatás helyben",
+			"switch": "Folytatás szerveren"
+		},
+		"panel": {
+			"convert_all": "Összes konvertálása",
+			"stop": "Összes leállítása",
+			"stopping": "Konvertálások leállítása…",
+			"clear": {
+				"text": "Törlés",
+				"files": "Fájlok törlése",
+				"completed": "Befejezettek törlése",
+				"failed": "Sikertelenek törlése",
+				"all": "Összes törlése"
+			},
+			"download_all": "Összes letöltése",
+			"download_all_toast": "{count} fájl ({size} MB) ZIP-be csomagolása letöltéshez. Nagyobb fájlok esetén ez eltarthat egy ideig, a fájlok streamelhetők is lehetnek.",
+			"remove_all": "Összes fájl eltávolítása",
+			"set_all_to": "Összes beállítása erre",
+			"na": "n. a."
+		},
+		"dropdown": {
+			"audio": "Hang",
+			"video": "Videó",
+			"doc": "Dokumentum",
+			"image": "Kép",
+			"placeholder": "Formátum keresése",
+			"no_formats": "Nincs elérhető formátum",
+			"no_results": "Nincs a keresésnek megfelelő formátum",
+			"fallback": "Hiba történt az elérhető kategóriák és formátumok betöltésekor, ezért minden formátum megjelenik.",
+			"disabled": {
+				"no_converter": "{from} formátumról {to} formátumra nincs kompatibilis konvertáló.",
+				"vertd_size_limit": "Ez a fájl nem konvertálható erre a formátumra, mert a fájl mérete túl nagy a kiválasztott vertd-szerverhez."
+			}
+		},
+		"settings": {
+			"settings": "Beállítások",
+			"title": "Fájlkonvertálási beállítások",
+			"badge": {
+				"text": "BETA"
+			},
+			"description": "A konvertálási beállítások a következőre vonatkoznak:",
+			"all_files": "az összes fájlra",
+			"file_id": "Fájlazonosító: {id}",
+			"engines": {
+				"auto": "Automatikus",
+				"magick_x64": "64 bites",
+				"magick_x86": "32 bites",
+				"ffmpeg_mt": "Többszálú",
+				"ffmpeg_st": "Egyszálú"
+			},
+			"cancel": "Mégse",
+			"apply": "Alkalmaz",
+			"none": "Ehhez a formátumhoz nincsenek elérhető beállítások.",
+			"tabs": {
+				"converter": "Konvertáló",
+				"general": "Általános",
+				"video": "Videó",
+				"audio": "Hang",
+				"image": "Kép"
+			},
+			"image": {
+				"resolution": {
+					"label": "Felbontás",
+					"placeholder": "pl. 1920x1080, 1280x720"
+				},
+				"quality": {
+					"label": "Minőség (%)",
+					"placeholder": "pl. 75, 90, 100"
+				},
+				"depth": {
+					"label": "Színmélység (bit)",
+					"placeholder": "pl. 8, 16, 32"
+				},
+				"color_space": "Színtér",
+				"transparency": "Átlátszóság",
+				"single_size": "Csak egy méretben",
+				"vectorize": {
+					"detail": "Vektorizálás részletessége",
+					"detail_bw": "Fekete-fehér",
+					"detail_poster": "Poszter (egységes színfelületek)",
+					"detail_photo": "Fotó (színátmenetek)",
+					"optimize": "SVG optimalizálása"
+				},
+				"width": {
+					"label": "Szélesség",
+					"placeholder": "pl. 1920, 1280"
+				},
+				"height": {
+					"label": "Magasság",
+					"placeholder": "pl. 1080, 720"
+				},
+				"resize_mode": {
+					"label": "Átméretezés módja",
+					"contain": "Beleillesztés (a határokon belül marad)",
+					"cover": "Kitöltés (lefedi a teljes területet)",
+					"stretch": "Nyújtás"
+				}
+			},
+			"audio": {
+				"bitrate": {
+					"label": "Bitsebesség (kbps)",
+					"placeholder": "pl. 128, 192, 320"
+				},
+				"sample_rate": {
+					"label": "Mintavételi frekvencia (Hz)",
+					"placeholder": "pl. 44100, 48000"
+				},
+				"channels": {
+					"label": "Hangcsatornák",
+					"placeholder": "pl. 1 (mono), 2 (sztereó)"
+				}
+			},
+			"video": {
+				"quality": "Minőség",
+				"metadata": "Metaadatok",
+				"speed": {
+					"title": "Konvertálási sebesség",
+					"description": "Ha lent kézzel állítod be a bitsebességet vagy a felbontást, vagyis nem az „automatikus” lehetőséget választod, az felülírja ezt.",
+					"very_slow": "Legjobb minőség (leglassabb)",
+					"slower": "Jobb minőség (lassabb)",
+					"slow": "Nagy minőség (lassú)",
+					"medium": "Közepes minőség (átlagos sebesség)",
+					"fast": "Gyengébb minőség (gyorsabb)",
+					"ultra_fast": "Leggyengébb minőség (leggyorsabb)"
+				},
+				"local_speed": {
+					"title": "Konvertálási sebesség",
+					"description": "Ez határozza meg a helyi FFmpeg-konvertáló kódolási előbeállítását. A helyi videókonvertálás nagyon lassú, a jobb minőségű beállításokkal a konvertálás sokáig tarthat. Ezt felülírja, ha kézzel állítasz be videó-bitsebességet.",
+					"very_slow": "Legjobb minőség (nagyon lassú)",
+					"slower": "Jobb minőség (lassabb)",
+					"slow": "Nagy minőség (lassú)",
+					"medium": "Közepes minőség (átlagos sebesség)",
+					"fast": "Gyengébb minőség (gyorsabb)",
+					"ultra_fast": "Leggyengébb minőség (leggyorsabb)"
+				},
+				"fps": {
+					"label": "Képkockasebesség (FPS)",
+					"placeholder": "pl. 24, 30, 60"
+				},
+				"resolution": {
+					"label": "Felbontás",
+					"placeholder": "pl. 1920x1080, 1280x720"
+				},
+				"bitrate": {
+					"video": "Videó-bitsebesség (kbps)",
+					"audio": "Hang-bitsebesség (kbps)",
+					"video_placeholder": "pl. 1000, 2000, 4000",
+					"audio_placeholder": "pl. 128, 192, 320"
+				},
+				"sample_rate": {
+					"label": "Hang-mintavételi frekvencia (Hz)",
+					"placeholder": "pl. 44100, 48000"
+				},
+				"codec": {
+					"video": "Videókodek",
+					"audio": "Hangkodek"
+				},
+				"audioChannels": {
+					"label": "Hangcsatornák",
+					"placeholder": "pl. 1 (mono), 2 (sztereó)"
+				}
+			},
+			"document": {
+				"something": "Valami"
+			},
+			"common": {
+				"metadata": "Metaadatok",
+				"auto": "Automatikus",
+				"custom": "Egyéni"
+			}
+		},
+		"tooltips": {
+			"unknown_file": "Ismeretlen fájltípus",
+			"audio_file": "Hangfájl",
+			"video_file": "Videófájl",
+			"document_file": "Dokumentumfájl",
+			"image_file": "Képfájl",
+			"archive_file": "Archívumfájl",
+			"convert_file": "Fájl konvertálása",
+			"download_file": "Fájl letöltése",
+			"converter_initializing": "A következő fájltípus konvertálására szolgáló eszközök letöltése folyamatban van: {type}. Ez csak egyszer történik meg, és nem tart sokáig."
+		},
+		"errors": {
+			"cant_convert": "Ezt a fájlt nem tudjuk konvertálni.",
+			"converter_fallback": {
+				"title": "Konvertáló váltása?",
+				"body": "A '{filename}' konvertálása nem sikerült. Szeretnéd megpróbálni a következő kompatibilis konvertálót: '{converter}'?",
+				"yes": "Következő konvertáló",
+				"no": "Konvertálás megszakítása",
+				"all_failed": "A '{filename}' fájlt egyik kompatibilis konvertáló sem tudta konvertálni. A konvertálást megszakítottuk."
+			},
+			"unsupported_format": "Csak kép-, videó-, hang- és dokumentumfájlok támogatottak",
+			"format_output_only": "Ez a formátum jelenleg csak kimenetként használható (erre lehet konvertálni), bemenetként nem.",
+			"worker_downloading": "A következő fájltípus konvertálójának letöltése és/vagy inicializálása folyamatban van: {type}. Várj néhány pillanatot.",
+			"worker_error": "Hiba történt a következő fájltípus konvertálójának inicializálásakor: {type}. Próbáld újra később.",
+			"worker_timeout": "A következő fájltípus konvertálójának inicializálása a vártnál tovább tart: {type}. Várj még néhány pillanatot, vagy frissítsd az oldalt.",
+			"audio": "hang",
+			"archive": "archívum",
+			"doc": "dokumentum",
+			"image": "kép",
+			"video": "videó",
+			"unknown": "ismeretlen",
+			"vertd": {
+				"server": "mit csinálsz..? a vertd-szervert kellene futtatnod!",
+				"not_found": "Nem található a videókonvertálás indításához szükséges vertd-példány. Biztosan helyesen van beállítva a példány URL-je?",
+				"ratelimit": "A '{filename}' videód konvertálása már néhányszor nem sikerült. A szerver túlterhelésének megelőzésére a fájl további konvertálási kísérleteit ideiglenesen letiltottuk. Próbáld újra később.",
+				"file_too_large": "A '{filename}' fájl mérete <b>{fileSize}</b>, de a kiválasztott vertd szerver csak legfeljebb <b>{limit}</b> méretű fájlokat támogat.\nPróbálj kisebb fájlt vagy másik formátumot, vagy válassz másik vertd-szervert a Beállításokban.",
+				"failed_to_keep": "Nem sikerült megtartani a videót a szerveren: {error}",
+				"retry": "Újrapróbáljuk a '{filename}' videó konvertálását más beállításokkal, mert az előző kísérlet nem sikerült. Ez a szokásosnál tovább tarthat.",
+				"generic": {
+					"title": "Videókonvertálási hiba",
+					"view": "Hiba részleteinek megtekintése",
+					"body": "Hiba történt a videód konvertálása közben. Szeretnéd elküldeni ezt a videót a fejlesztőknek, hogy segíts a hiba javításában? Csak a videófájlodat küldjük el, azonosítókat nem töltünk fel.",
+					"yes": "Videó elküldése",
+					"no": "Ne küldd el"
+				},
+				"details": {
+					"view": "Hiba részleteinek megtekintése",
+					"body": "Ha a „Videó elküldése” gombra kattintasz, <b>a videód is csatolva lesz</b> a hibajelentéshez, amelyet a rendszer minden esetben továbbít nekünk ellenőrzésre. Az alábbi információ az a napló, amelyet automatikusan megkapunk:",
+					"footer": "Ezt az információt csak hibakeresésre használjuk, és soha nem osztjuk meg. További részletekért lásd az [privacy_link]adatvédelmi tájékoztatónkat[/privacy_link].",
+					"close": "Bezárás",
+					"job_id": "<b>Feladatazonosító:</b> {jobId}",
+					"from": "<b>Forrásformátum:</b> {from}",
+					"to": "<b>Célformátum:</b> {to}",
+					"error_message": "<b>Hibaüzenet:</b> [view_link]Hibanaplók megtekintése[/view_link]"
+				}
+			}
+		}
+	},
+	"settings": {
+		"title": "Beállítások",
+		"errors": {
+			"save_failed": "Nem sikerült menteni a beállításokat!"
+		},
+		"appearance": {
+			"title": "Megjelenés",
+			"brightness": {
+				"theme": "Világos/sötét téma",
+				"description": "Vakító napfényt szeretnél, vagy csendes, magányos éjszakát?"
+			},
+			"light": "Világos",
+			"dark": "Sötét",
+			"effect": {
+				"settings": "Effektbeállítások",
+				"description": "Látványos effekteket szeretnél, vagy inkább statikusabb élményt?"
+			},
+			"enable": "Bekapcsolás",
+			"disable": "Kikapcsolás",
+			"language": {
+				"title": "Nyelv",
+				"description": "Válaszd ki a VERT felületének kívánt nyelvét."
+			}
+		},
+		"conversion": {
+			"title": "Konvertálás",
+			"advanced_settings": "Speciális beállítások",
+			"filename": {
+				"format": "Fájlnévformátum",
+				"description": "Ez határozza meg a fájl nevét letöltéskor, <b>a fájlkiterjesztés nélkül.</b> A következő sablonokat teheted a formátumba, amelyek helyére a megfelelő információ kerül: <b>%name%</b>: az eredeti fájlnév, <b>%extension%</b>: az eredeti fájlkiterjesztés, <b>%datetime%</b>: a teljes ISO 8601 időbélyeg, <b>%date%</b>: a dátum, <b>%time%</b>: az idő, és <b>%unix%</b>: a Unix-időbélyeg.",
+				"placeholder": "VERT_%name%"
+			},
+			"file_type_detection": {
+				"label": "Fájltípus-észlelés",
+				"description": "A fájl tényleges formátumát a tartalma alapján észleli, ahelyett hogy a fájlkiterjesztésre hagyatkozna. Ez segít a hibásan átnevezett fájloknál, de megváltoztathatja azoknak a fájloknak a formátumát is, amelyeknek szándékosan adtál ilyen kiterjesztést.",
+				"enable": "Bekapcsolás",
+				"disable": "Kikapcsolás"
+			},
+			"default_format": {
+				"label": "Alapértelmezett konvertálási formátum",
+				"enable": "Bekapcsolás",
+				"disable": "Kikapcsolás",
+				"description": "Ez határozza meg, melyik formátum legyen alapértelmezetten kiválasztva egy ilyen típusú fájl feltöltésekor.",
+				"image": "Képek",
+				"video": "Videók",
+				"audio": "Hang",
+				"document": "Dokumentumok"
+			},
+			"metadata": {
+				"label": "Fájlmetaadatok",
+				"description": "Ez határozza meg, hogy az eredeti fájl metaadatai (EXIF, zeneszám-információk stb.) megmaradnak-e a konvertált fájlokban.",
+				"keep": "Megtartás",
+				"remove": "Eltávolítás"
+			},
+			"quality": {
+				"label": "Konvertálási minőség",
+				"description": "Ez megváltoztatja az adott kategóriában a konvertált fájlok alapértelmezett kimeneti minőségét. A magasabb értékek hosszabb konvertálási időt és nagyobb fájlméretet eredményezhetnek.",
+				"video": "Ez megváltoztatja a konvertált videófájlok alapértelmezett kimeneti minőségét. A magasabb értékek hosszabb konvertálási időt és nagyobb fájlméretet eredményezhetnek.",
+				"images": "Képek (%)"
+			}
+		},
+		"vertd": {
+			"title": "Videókonvertáló szerver",
+			"status": "állapot:",
+			"loading": "betöltés…",
+			"available": "elérhető",
+			"unavailable": "nem érhető el (helyes az URL?)",
+			"info": "méretkorlát: {sizeLimit}, commit-azonosító: {commitId}",
+			"description": {
+				"main": "A VERT biztonságosan konvertálja a videókat helyben, a böngésződben; egyes konvertálásokhoz azonban szükség lehet egy <code>vertd</code> szerverhez csatlakozni és azt használni. A <code>vertd</code> lehetővé teszi, hogy a szerver GPU-jával, a böngésződ konvertálási korlátai nélkül konvertálj videókat, miközben továbbra is élvezheted a VERT webes felületének kényelmét.",
+				"info": "A kényelmed érdekében nyilvános vertd-szervert üzemeltetünk, de elég könnyű sajátot is üzemeltetni a számítógépeden vagy szervereden, ha tudod, mit csinálsz.",
+				"more": "[vertd_link]Tudj meg többet[/vertd_link]"
+			},
+			"instance": {
+				"label": "Példány",
+				"url_placeholder": "Példa: http://localhost:24153",
+				"auto": "Automatikus (ajánlott)",
+				"eu": "Falkenstein, Németország",
+				"us": "Washington, USA",
+				"custom": "Egyéni"
+			},
+			"custom_headers": {
+				"label": "Egyéni fejlécek",
+				"description": "Adj hozzá egyéni fejléceket, amelyeket minden kéréssel elküldünk a vertd-példánynak, és amelyek hitelesítésre vagy más célra használhatók (soronként egyet).",
+				"placeholder": "Header-Name: Header Value"
+			},
+			"conversion_speed": {
+				"label": "Konvertálási sebesség",
+				"description": "Ez írja le a sebesség és a minőség közötti kompromisszumot. A gyorsabb sebességek gyengébb minőséget eredményeznek, de gyorsabban elkészül a feladat.",
+				"speeds": {
+					"very_slow": "Nagyon lassú",
+					"slower": "Lassabb",
+					"slow": "Lassú",
+					"medium": "Közepes",
+					"fast": "Gyors",
+					"ultra_fast": "Ultragyors"
+				}
+			}
+		},
+		"privacy": {
+			"title": "Adatvédelem és adatok",
+			"plausible": {
+				"title": "Plausible-analitika",
+				"description": "A [plausible_link]Plausible[/plausible_link] adatvédelemre összpontosító analitikai eszközt használjuk teljesen anonim statisztikák gyűjtésére. Minden adat anonimizált és összesített, azonosítható információt soha nem küldünk el és nem tárolunk. Az analitikát [analytics_link]itt[/analytics_link] tekintheted meg, lent pedig kikapcsolhatod az adatgyűjtést.",
+				"opt_in": "Hozzájárulok",
+				"opt_out": "Nem járulok hozzá"
+			},
+			"cache": {
+				"title": "Gyorsítótár kezelése",
+				"description": "A konvertálófájlokat a böngésződ gyorsítótárában tároljuk, hogy ne kelljen minden alkalommal újra letöltened őket. Ez javítja a teljesítményt és csökkenti az adatforgalmat.",
+				"refresh_cache": "Gyorsítótár frissítése",
+				"clear_cache": "Gyorsítótár törlése",
+				"files_cached": "{size} ({count} fájl)",
+				"loading_cache": "Betöltés…",
+				"total_size": "Teljes méret",
+				"files_cached_label": "Gyorsítótárazott fájlok",
+				"cache_cleared": "Gyorsítótár sikeresen törölve!",
+				"cache_clear_error": "Nem sikerült törölni a gyorsítótárat."
+			},
+			"site_data": {
+				"title": "Webhelyadatok kezelése",
+				"description": "Törli az összes webhelyadatot, beleértve a beállításokat és a gyorsítótárazott fájlokat, alapállapotba állítja a VERT-et, és újratölti az oldalt.",
+				"clear_all_data": "Minden webhelyadat törlése",
+				"clear_all_data_confirm_title": "Törlöd az összes webhelyadatot?",
+				"clear_all_data_confirm": "Ez visszaállítja az összes beállítást, törli a gyorsítótárat, majd újratölti az oldalt. Ez a művelet nem vonható vissza.",
+				"clear_all_data_cancel": "Mégse",
+				"all_data_cleared": "Minden webhelyadat törölve! Oldal újratöltése…",
+				"all_data_clear_error": "Nem sikerült törölni az összes webhelyadatot."
+			},
+			"debug_link": "Hibakereső eszközök"
+		},
+		"debug": {
+			"title": "Hibakeresés",
+			"logs": {
+				"title": "Naplók",
+				"search_placeholder": "Naplók keresése…",
+				"count": "{count} bejegyzés",
+				"empty": "Nincsenek megjeleníthető naplóbejegyzések",
+				"refresh": "Frissítés",
+				"clear": "Törlés",
+				"cleared": "Naplók törölve!",
+				"levels": {
+					"all": "Minden szint",
+					"log": "Napló",
+					"error": "Hiba"
+				}
+			},
+			"system": {
+				"title": "Rendszerinformáció",
+				"cores": "CPU-magok",
+				"memory": "Eszköz memóriája",
+				"platform": "Platform",
+				"screen": "Képernyő",
+				"environment": "Környezet",
+				"external_requests": "Külső kérések",
+				"enabled": "Engedélyezve",
+				"disabled": "Letiltva"
+			},
+			"converters": {
+				"title": "Konvertálók",
+				"formats": "Formátumok",
+				"statuses": {
+					"idle": "Nincs inicializálva",
+					"downloading": "Letöltés",
+					"initializing": "Inicializálás",
+					"ready": "Kész",
+					"partially_ready": "Részben kész",
+					"error": "Hiba"
+				}
+			},
+			"storage": {
+				"registration": "Service worker",
+				"registered": "Regisztrálva",
+				"controller": "Service worker vezérlője",
+				"controlled": "Aktív",
+				"cache_size": "Gyorsítótár mérete",
+				"cache_files": "Gyorsítótárazott fájlok",
+				"quota_used": "Felhasznált tárhely",
+				"quota_available": "Elérhető tárhely"
+			},
+			"tools": {
+				"title": "Hibakereső eszközök",
+				"report_title": "Hibajelentés",
+				"report_description": "A rendszerinformációkat a naplóiddal együtt csomagolja össze, hogy megoszthasd a fejlesztőkkel hibakeresés céljából. Fájlneveket, formátumokat és a konvertálásaidról szóló egyéb információkat tartalmazhat.",
+				"copy_report": "Jelentés másolása",
+				"download_report": "Jelentés letöltése",
+				"report_copied": "Jelentés a vágólapra másolva!",
+				"report_copy_error": "Nem sikerült másolni a jelentést.",
+				"report_downloaded": "Jelentés letöltve!"
+			}
+		}
+	},
+	"about": {
+		"title": "Rólunk",
+		"why": {
+			"title": "Miért a VERT?",
+			"description": "<b>A fájlkonvertálók mindig is csalódást okoztak nekünk.</b> Csúnyák, tele vannak hirdetésekkel, és ami a legfontosabb: lassúak. Úgy döntöttünk, hogy egyszer és mindenkorra megoldjuk ezt a problémát egy alternatívával, amely mindezeket a problémákat megoldja, és még többet is.<br/><br/>Lehetőség szerint minden fájl teljesen az eszközön konvertálódik; ez azt jelenti, hogy nem kell várni a fájlok szerverre küldésére és onnan való fogadására, és soha nem nézünk bele a konvertált fájljaidba.<br/><br/>Ha a konvertálás helyben, a böngésződben nem támogatott, a videófájlok a villámgyors RTX 4000 Ada szerverünkre töltődnek fel. A videóid egy óráig maradnak ott, ha nem konvertálod őket. Ha konvertálod a fájlt, a videó egy óráig marad a szerveren, vagy amíg teljesen le nem töltődik. A fájlt ezután töröljük a szerverünkről.<br><br>Az [privacy_link]adatvédelmi tájékoztatónkban[/privacy_link] többet olvashatsz arról, hogyan kezeljük a minimális adataidat."
+		},
+		"sponsors": {
+			"title": "Támogatók",
+			"description": "Szeretnél támogatni minket? Lépj kapcsolatba egy fejlesztővel a [discord_link]Discord[/discord_link]-szerveren, vagy küldj e-mailt ide:",
+			"email_copied": "E-mail a vágólapra másolva!"
+		},
+		"resources": {
+			"title": "Erőforrások",
+			"discord": "Discord",
+			"source": "Forráskód",
+			"email": "E-mail"
+		},
+		"donate": {
+			"title": "Adományozás a VERT-nek",
+			"description": "A támogatásoddal továbbra is karbantarthatjuk és fejleszthetjük a VERT-et.",
+			"one_time": "Egyszeri",
+			"monthly": "Havi",
+			"custom": "Egyéni",
+			"pay_now": "Fizetés most",
+			"donate_amount": "{amount} USD adományozása",
+			"thank_you": "Köszönjük az adományodat!",
+			"payment_failed": "A fizetés nem sikerült: {message}{period} Nem történt terhelés.",
+			"donation_error": "Hiba történt az adományod feldolgozása közben. Próbáld újra később.",
+			"payment_error": "Hiba a fizetési adatok lekérésekor. Próbáld újra később.",
+			"donation_notice_official": "Az itteni adományaid a hivatalos VERT-példányhoz (vert.sh) kerülnek, és segítik a projekt fejlesztését.",
+			"donation_notice_unofficial": "Az itteni adományaid ennek a VERT-példánynak az üzemeltetőjéhez kerülnek. Ha a hivatalos VERT fejlesztőket szeretnéd támogatni, keresd fel helyette a [official_link]vert.sh[/official_link] oldalt."
+		},
+		"credits": {
+			"title": "Köszönetnyilvánítás",
+			"contact_team": "Ha kapcsolatba szeretnél lépni a VERT csapatával, használd az „Erőforrások” kártyán található e-mail címet.",
+			"notable_contributors": "Kiemelkedő közreműködők",
+			"notable_description": "Szeretnénk köszönetet mondani ezeknek az embereknek a VERT-hez való jelentős hozzájárulásukért.",
+			"github_contributors": "GitHub-közreműködők",
+			"github_description": "Nagy köszönet mindenkinek, aki segített! [github_link]Te is szeretnél segíteni?[/github_link]",
+			"no_contributors": "Úgy tűnik, még senki nem járult hozzá a projekthez… [contribute_link]légy te az első közreműködő![/contribute_link]",
+			"libraries": "Könyvtárak",
+			"libraries_description": "Nagy köszönet a Mediabunny (videó), az FFmpeg (hang, videó), az ImageMagick (képek) és a Pandoc (dokumentumok) csapatának, amiért annyi éven át ilyen kiváló könyvtárakat tartanak karban. A VERT ezekre támaszkodik a konvertálásaid elvégzéséhez.",
+			"roles": {
+				"maddie": "Fejlesztő; infrastruktúra, konvertálási háttérrendszer, felület megvalósítása",
+				"maya": "Fejlesztő; konvertálási háttérrendszer, felület megvalósítása",
+				"eva": "Fejlesztő; infrastruktúra",
+				"liam": "Tervező; UX, arculat, marketing",
+				"azure": "Docker- és CI-támogatás karbantartása",
+				"realmy": "Korábbi társalapító és tervező"
+			}
+		},
+		"errors": {
+			"github_contributors": "Hiba a GitHub közreműködők lekérésekor"
+		}
+	},
+	"workers": {
+		"errors": {
+			"general": "Hiba a '{file}' konvertálásakor: {message}",
+			"cancel": "Hiba a '{file}' konvertálásának megszakításakor: {message}",
+			"magick": "Hiba a Magick workerben, előfordulhat, hogy a képkonvertálás nem működik megfelelően.",
+			"vips": "Hiba a libvips workerben, előfordulhat, hogy a képkonvertálás nem működik megfelelően.",
+			"vectorizer": "Hiba a vektorizáló workerben, előfordulhat, hogy a képvektorizálás nem működik megfelelően.",
+			"ffmpeg": "Hiba az FFmpeg betöltésekor, előfordulhat, hogy egyes funkciók nem működnek megfelelően.",
+			"spessasynth": "Hiba a MIDI/SoundFont-konvertálóban, előfordulhat, hogy egyes funkciók nem működnek megfelelően.",
+			"pandoc": "Hiba a Pandoc worker betöltésekor, előfordulhat, hogy a dokumentumkonvertálás nem működik megfelelően.",
+			"mediabunny": {
+				"init": "Hiba a Mediabunny betöltésekor, előfordulhat, hogy a videókonvertálás nem működik megfelelően.",
+				"webcodecs": "Egyes WebCodecs API-k nem támogatottak ebben a böngészőben, előfordulhat, hogy a videókonvertálás nem működik megfelelően.",
+				"discarded": "A Mediabunny {count} sávot hagyott ki a '{file}' fájlból. Részletekért lásd a böngésző konzolját."
+			},
+			"no_audio": "Nem található hangsáv.",
+			"invalid_rate": "Érvénytelen mintavételi frekvencia megadva: {rate} Hz",
+			"invalid_channels": "Érvénytelen hangcsatorna-szám: {channels}",
+			"ffmpeg_video_unsupported": "{to} formátumba történő kódolás nem támogatott a helyi FFmpeg-konvertálóban.",
+			"ffmpeg_video_no_audio_encoder": "Nincs elérhető hangkódoló ehhez a formátumhoz a helyi FFmpeg-konvertálóban: {to}.",
+			"file_too_large": "Ez a fájl meghaladja a {limit} GB-os böngésző- és eszközkorlátot. Próbáld a Firefoxot vagy a Safarit az ilyen nagy fájlok konvertálásához, ezeknél jellemzően magasabbak a korlátok."
+		},
+		"warnings": {
+			"settings_change": "A '{setting}' beállítást '{oldValue}' értékről '{newValue}' értékre módosítottuk a '{file}' fájlnál ({to}) a konvertálás sikertelenségének megelőzésére.",
+			"file_type_mismatch": "A '{filename}' fájl neve {expected} formátumra utal, de {actual} formátumként észleltük. Ez konvertálási problémákat okozhat."
+		},
+		"info": {
+			"magick_x64_unavailable": "A 64 bites ImageMagick nem támogatott ebben a böngészőben, átváltunk a 32 bites verzióra. A nagyon nagy képek konvertálása sikertelen lehet.",
+			"ffmpeg_mt_unavailable": "A többszálú FFmpeg nem érhető el ebben a böngészőben, az egyszálú verziót használjuk helyette. A konvertálások lassabbak lehetnek."
+		},
+		"sw": {
+			"reload_success": "Az oldal automatikusan újratöltődött a cross-origin isolation engedélyezéséhez, amely egyes funkciók működéséhez szükséges.",
+			"reload_error": "Az oldal automatikusan újratöltődött a cross-origin isolation engedélyezéséhez, amely egyes funkciók működéséhez szükséges, de az engedélyezés nem sikerült. Előfordulhat, hogy egyes funkciók nem működnek megfelelően. Próbáld törölni a böngésző gyorsítótárát (CTRL/CMD+SHIFT+R), és töltsd újra az oldalt.",
+			"not_isolated": "A cross-origin isolation nincs engedélyezve, pedig egyes funkciók működéséhez szükséges. Előfordulhat, hogy egyes funkciók nem működnek megfelelően. Próbáld törölni a böngésző gyorsítótárát (CTRL/CMD+SHIFT+R), és töltsd újra az oldalt."
+		}
+	},
+	"privacy": {
+		"title": "Adatvédelmi tájékoztató",
+		"summary": {
+			"title": "Összegzés",
+			"description": "A VERT adatvédelmi tájékoztatója nagyon egyszerű: egyáltalán nem gyűjtünk és nem tárolunk rólad adatokat. Nem használunk sütiket vagy követőket, az analitika teljesen privát, és minden konvertálás helyben, a böngésződben történik, kivéve a videókonvertálást, ha ahhoz szerver szükséges. A szervereinken konvertált videókat letöltés után vagy egy óra elteltével töröljük, kivéve ha kifejezetten engedélyt adsz a tárolásukra; ilyenkor is csak hibakeresésre használjuk őket. A VERT saját Coolify-példányt üzemeltet a webhely és a vertd (szerveres videókonvertálás) üzemeltetéséhez; ez automatikusan telepíti a GitHub-tárolóink fő ágaiban lévő kódot, valamint egy Plausible-példányt a teljesen anonim és összesített analitikához. Az adományok feldolgozásához a Stripe-ot használjuk, amely csalásmegelőzésre használt adatokat gyűjthet.<br/><br/>Ne feledd, lehet, hogy ez csak a hivatalos VERT-példányra vonatkozik a [vert_link]vert.sh[/vert_link] címen; harmadik fél példányai másképp kezelhetik az adataidat."
+		},
+		"conversions": {
+			"title": "Konvertálások",
+			"description": "A legtöbb konvertálás (videó, képek, dokumentumok, hang) teljesen helyben, az eszközödön történik a megfelelő eszközök WebAssembly verzióival (pl. ImageMagick, Pandoc, FFmpeg), vagy a böngésző beépített API-jait használó eszközökkel (pl. Mediabunny). Ez azt jelenti, hogy a fájljaid soha nem hagyják el az eszközödet, és soha nem férünk hozzájuk.<br/><br/>Lehetőség szerint a videókonvertálások helyben, a böngésződben történnek a Mediabunny segítségével, ha azonban ez nem támogatott, a szervereinken végezzük őket. A szervereinkre feltöltött videókat (a vertd használatával) teljes letöltés után, de legkésőbb egy óra elteltével töröljük őket, az állapotuktól függetlenül, kivéve ha kifejezetten engedélyt adsz arra, hogy hosszabb ideig tároljuk őket, kizárólag hibakeresési célból."
+		},
+		"donations": {
+			"title": "Adományok",
+			"description": "A [about_link]rólunk[/about_link] oldalon a Stripe-ot használjuk adományok gyűjtésére. A Stripe bizonyos információkat gyűjthet a fizetésről és az eszközről csalásmegelőzés céljából, ahogyan azt a [stripe_link]fejlett csalásészlelésről szóló dokumentációjuk[/stripe_link] leírja. A Stripe felé irányuló külső hálózati kéréseket elhalasztjuk, és csak azután indítjuk el őket, hogy a „Fizetés most” gombra kattintottál."
+		},
+		"conversion_errors": {
+			"title": "Konvertálási hibák",
+			"description": "Amikor egy szerveres videókonvertálás (vertd) sikertelen, anonim adatokat gyűjthetünk a probléma diagnosztizálásához. Ezek az adatok tartalmazhatják:",
+			"list_job_id": "A feladat-azonosítót, amely az anonimizált fájlnév",
+			"list_format_from": "A formátumot, amelyről konvertáltál",
+			"list_format_to": "A formátumot, amelyre konvertáltál",
+			"list_stderr": "A feladatod FFmpeg hibakimenetét (stderr)",
+			"list_video": "Magát a videófájlt (ha kifejezett engedélyt adsz)",
+			"footer": "Ezt az információt kizárólag a konvertálási problémák diagnosztizálására használjuk. Magát a videófájlt csak akkor gyűjtjük be, ha engedélyt adsz rá, és ilyenkor is csak hibakeresésre használjuk."
+		},
+		"analytics": {
+			"title": "Analitika",
+			"description": "Saját Plausible példányt üzemeltetünk teljesen anonim és összesített analitikához. A Plausible nem használ sütiket, és megfelel minden jelentős adatvédelmi szabályozásnak (GDPR/CCPA/PECR). Az analitikai adatgyűjtést a [settings_link]beállítások[/settings_link] „Adatvédelem és adatok” részében kapcsolhatod ki, a Plausible adatvédelmi gyakorlatáról pedig [plausible_link]itt[/plausible_link] olvashatsz bővebben."
+		},
+		"debugging": {
+			"title": "Hibakeresés",
+			"description": "A szerveres videókonvertálás (vertd) hibáihoz kapcsolódó adatokon és a Plausible-lel gyűjtött anonim analitikán kívül semmilyen további adatot nem gyűjtünk semmilyen célból, beleértve a hibakeresést is. Ahogyan fent említettük, videófájlokat csak akkor tárolunk, ha kifejezetten engedélyt adsz rá szerveres videókonvertálás esetén.<br><br>Ha hibát szeretnél jelenteni, a [settings_link]beállítások[/settings_link] „Adatvédelem és adatok” részében található „Hibakereső eszközök” segítségével jelentést készíthetsz a naplóiddal és minimális rendszer- és böngészőinformációkkal, amelyet elküldhetsz a fejlesztőknek. Ez a jelentés fájlneveket, formátumokat és a konvertálásaidról szóló egyéb információkat tartalmazhat, de személyes adatokat nem gyűjtünk és nem továbbítunk automatikusan ezeknek az eszközöknek a használatával."
+		},
+		"local_storage": {
+			"title": "Helyi tárolás",
+			"description": "A böngésződ helyi tárolóját használjuk a beállításaid mentésére. A böngésződ munkamenet-tárolóját is használjuk a megadott vertd-szerver fájlméretkorlátjának (ha van ilyen), valamint a „Rólunk” rész GitHub-közreműködői listájának ideiglenes tárolására, hogy csökkentsük a felesleges API-kéréseket. Személyes adatokat nem tárolunk és nem továbbítunk.<br/><br/>A használt konvertálóeszközök (Mediabunny, FFmpeg, ImageMagick, Pandoc) WebAssembly vagy böngészős verzióit is a böngésződ helyi tárhelyén tároljuk, amikor először látogatod meg a webhelyet, hogy ne kelljen minden látogatáskor újra letöltened őket. Személyes adatokat nem tárolunk és nem továbbítunk. Ezeket az adatokat bármikor megtekintheted vagy törölheted a [settings_link]beállítások[/settings_link] „Adatvédelem és adatok” részében."
+		},
+		"contact": {
+			"title": "Kapcsolat",
+			"description": "Kérdés esetén írj e-mailt ide: [email_link]hello@vert.sh[/email_link]. Ha harmadik fél VERT-példányát használod, inkább annak a példánynak az üzemeltetőjével lépj kapcsolatba."
+		},
+		"last_updated": "Utolsó frissítés: 2026. 10. 06."
+	},
+	"toast": {
+		"insecure_context": "A VERT-et nem biztonságos környezetben használod (pl. HTTPS helyett HTTP-n keresztül éred el). Előfordulhat, hogy egyes funkciók nem működnek megfelelően."
+	}
+}
