@@ -19,7 +19,8 @@
 		"id",
 		"zh-Hans",
 		"zh-Hant",
-		"pt-BR"
+		"pt-BR",
+		"hu"
 	],
 	"modules": [
 		"https://cdn.jsdelivr.net/npm/@inlang/plugin-message-format@4/dist/index.js",

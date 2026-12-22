@@ -832,6 +832,7 @@ export const availableLocales = {
 	"zh-Hans": "简体中文",
 	"zh-Hant": "繁體中文",
 	"pt-BR": "Português (Brasil)",
+	hu: "Magyar",
 };
 
 export function updateLocale(newLocale: string) {
