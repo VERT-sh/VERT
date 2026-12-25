@@ -93,7 +93,18 @@ class Files {
 	}
 
 	private getRequiredConverters(file: VertFile): Converter[] {
-		if (file.isZip()) return file.converters;
+		if (file.isZip()) {
+			const selectedName = file.conversionSettings.converter;
+			if (selectedName) {
+				const selected = file.converters.find(
+					(converter) => converter.name === selectedName,
+				);
+				if (selected) return [selected];
+			}
+			return file.converters.length
+				? [file.converters[0]]
+				: file.converters;
+		}
 
 		const compatibleConverters = file.findConverters([file.from, file.to]);
 		const selectedConverterName = file.conversionSettings.converter;

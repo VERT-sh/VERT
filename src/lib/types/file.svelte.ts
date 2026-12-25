@@ -131,7 +131,7 @@ export class VertFile {
 	);
 	public vertdSizeWarningShown = false;
 
-	public converters: Converter[] = [];
+	public converters: Converter[] = $state([]);
 	public archiveFormats?: string[];
 	public sequenceKind = $state<"frameSequence" | "dash" | undefined>();
 	private fallbackToastId: number | null = null;

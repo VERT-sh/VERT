@@ -8,8 +8,7 @@
 
 	type DropdownStyle = "default" | "settings" | "inline";
 	type DropdownOption =
-		| string
-		| { value: string; label: string; disabled?: boolean };
+		string | { value: string; label: string; disabled?: boolean };
 	type MenuItem = {
 		label: string;
 		disabled?: boolean;
@@ -169,14 +168,15 @@
 >
 	<button
 		bind:this={button}
-		class={buttonClass ?? clsx(
-			"relative flex w-full overflow-hidden font-display focus:!outline-none",
-			style !== "inline" && "bg-button px-3 py-3.5",
-			style === "inline" && "justify-start",
-			style === "settings" && "justify-between rounded-xl px-4",
-			style === "default" && "justify-center rounded-full",
-			disabled ? "cursor-auto opacity-50" : "cursor-pointer",
-		)}
+		class={buttonClass ??
+			clsx(
+				"relative flex w-full overflow-hidden font-display focus:!outline-none",
+				style !== "inline" && "bg-button px-3 py-3.5",
+				style === "inline" && "justify-start",
+				style === "settings" && "justify-between rounded-xl px-4",
+				style === "default" && "justify-center rounded-full",
+				disabled ? "cursor-auto opacity-50" : "cursor-pointer",
+			)}
 		onclick={toggle}
 		{disabled}
 		aria-label={ariaLabel}
@@ -185,54 +185,55 @@
 		{#if trigger}
 			{@render trigger()}
 		{:else}
-		<div
-			class={clsx(
-				"flex-grow-1 grid min-w-0 grid-cols-1 grid-rows-1 truncate",
-				style === "inline" && "max-w-full",
-			)}
-		>
-			{#key selected}
-				<p
-					in:fade={{
-						duration,
-						easing: quintOut,
-					}}
-					out:fade={{
-						duration,
-						easing: quintOut,
-					}}
-					class={clsx(
-						"col-start-1 row-start-1 min-w-0 font-body",
-						style === "inline" &&
-							"underline-offset-3 w-full truncate text-left underline decoration-dotted md:max-w-52",
-						style === "settings" && "text-left font-normal",
-						style === "default" && "text-center",
-						style !== "settings" && "font-medium",
-					)}
-				>
-					{getLabel(
-						options?.find((opt) => getValue(opt) === selected) ||
-							selected,
-					)}
-				</p>
-			{/key}
-			{#each options ?? [] as option (getValue(option))}
-				<p
-					class={clsx(
-						"pointer-events-none col-start-1 row-start-1",
-						style === "inline" ? "hidden" : "invisible",
-					)}
-				>
-					{getLabel(option)}
-				</p>
-			{/each}
-		</div>
-		<ChevronDownIcon
-			class="ml-1.5 mt-0.5 h-4 w-4 flex-shrink-0"
-			style="transform: rotate({open
-				? 180
-				: 0}deg); transition: transform {duration}ms {transition};"
-		/>
+			<div
+				class={clsx(
+					"flex-grow-1 grid min-w-0 grid-cols-1 grid-rows-1 truncate",
+					style === "inline" && "max-w-full",
+				)}
+			>
+				{#key selected}
+					<p
+						in:fade={{
+							duration,
+							easing: quintOut,
+						}}
+						out:fade={{
+							duration,
+							easing: quintOut,
+						}}
+						class={clsx(
+							"col-start-1 row-start-1 min-w-0 font-body",
+							style === "inline" &&
+								"underline-offset-3 w-full truncate text-left underline decoration-dotted md:max-w-52",
+							style === "settings" && "text-left font-normal",
+							style === "default" && "text-center",
+							style !== "settings" && "font-medium",
+						)}
+					>
+						{getLabel(
+							options?.find(
+								(opt) => getValue(opt) === selected,
+							) || selected,
+						)}
+					</p>
+				{/key}
+				{#each options ?? [] as option (getValue(option))}
+					<p
+						class={clsx(
+							"pointer-events-none col-start-1 row-start-1",
+							style === "inline" ? "hidden" : "invisible",
+						)}
+					>
+						{getLabel(option)}
+					</p>
+				{/each}
+			</div>
+			<ChevronDownIcon
+				class="ml-1.5 mt-0.5 h-4 w-4 flex-shrink-0"
+				style="transform: rotate({open
+					? 180
+					: 0}deg); transition: transform {duration}ms {transition};"
+			/>
 		{/if}
 	</button>
 </div>

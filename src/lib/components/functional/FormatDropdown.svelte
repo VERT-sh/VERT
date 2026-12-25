@@ -203,8 +203,12 @@
 		// else, fall back by finding the category whose formats overlap most with the converters for this file
 		// this finds the best matching category based on the formats supported by the converters
 		const converters = file
-			? file.findConverters()
-			: files.files.flatMap((f) => f.findConverters());
+			? file.isZip()
+				? file.converters
+				: file.findConverters()
+			: files.files.flatMap((f) =>
+					f.isZip() ? f.converters : f.findConverters(),
+				);
 
 		let best: string | null = null;
 		let maxOverlap = 0;

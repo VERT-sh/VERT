@@ -44,9 +44,15 @@ export class VectorizerConverter extends Converter {
 	protected async download(): Promise<void> {
 		const worker = new Worker(VectorizerWorker, { type: "module" });
 		try {
-			await this.waitForMessage(worker, "loaded", 60000, undefined, () => {
-				worker.postMessage({ type: "load", id: "init" });
-			});
+			await this.waitForMessage(
+				worker,
+				"loaded",
+				60000,
+				undefined,
+				() => {
+					worker.postMessage({ type: "load", id: "init" });
+				},
+			);
 
 			this.ready = true;
 			this.status = "ready";
