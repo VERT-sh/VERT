@@ -10,7 +10,8 @@
 	"footer": {
 		"copyright": "© {year} VERT.",
 		"source_code": "Codice sorgente",
-		"discord_server": "Server Discord"
+		"discord_server": "Server Discord",
+		"privacy_policy": "Informativa sulla privacy"
 	},
 	"upload": {
 		"title": "Il convertitore di file che amerai.",
@@ -30,6 +31,7 @@
 			"status": {
 				"text": "<b>Stato:</b> {status}",
 				"ready": "pronto",
+				"partially_ready": "parzialmente pronto",
 				"not_ready": "non pronto",
 				"not_initialized": "non inizializzato",
 				"downloading": "download in corso...",
@@ -129,6 +131,8 @@
 				"audio": "Audio",
 				"document": "Documenti",
 				"label": "Formato di conversione predefinito",
+				"enable": "Abilita",
+				"disable": "Disabilita",
 				"description": "Questo cambierà il formato predefinito selezionato quando carichi un file di questo tipo.",
 				"video": "Video"
 			},
@@ -148,6 +152,12 @@
 				"format": "Formato nome file",
 				"description": "Questo determinerà il nome del file al momento del download, <b>esclusa l'estensione del file.</b> È possibile inserire i seguenti *template* nel formato, che verranno sostituiti con le informazioni pertinenti: <b>%name%</b> per il nome del file originale, <b>%extension%</b> per l'estensione del file originale e <b>%date%</b> per una *stringa* di data di quando il file è stato convertito.",
 				"placeholder": "VERT_%name%"
+			},
+			"file_type_detection": {
+				"label": "Rilevamento del tipo di file",
+				"description": "Rileva il formato effettivo di un file dal suo contenuto invece di fidarsi dell'estensione. Aiuta con i file rinominati in modo errato, ma può cambiare il formato dei file a cui hai dato quel nome di proposito.",
+				"enable": "Abilita",
+				"disable": "Disabilita"
 			}
 		},
 		"vertd": {
@@ -156,9 +166,11 @@
 			"loading": "caricamento...",
 			"available": "disponibile, ID commit {commitId}",
 			"unavailable": "non disponibile (l'URL è corretto?)",
+			"info": "limite di dimensione: {sizeLimit}, ID commit: {commitId}",
 			"description": {
 				"main": "Il progetto <code>vertd</code> è un *server wrapper* per FFmpeg. Questo ti permette di convertire video attraverso la comodità dell'interfaccia web di VERT, pur essendo in grado di sfruttare la potenza della tua GPU per farlo il più rapidamente possibile.",
-				"info": "Ospitiamo un'istanza pubblica per la tua comodità, ma è abbastanza facile ospitarne una tua sul tuo PC o server se sai cosa stai facendo. Puoi scaricare i binari del server [vertd_link]qui[/vertd_link] - il processo di configurazione diventerà più semplice in futuro, quindi resta sintonizzato!"
+				"info": "Ospitiamo un'istanza pubblica per la tua comodità, ma è abbastanza facile ospitarne una tua sul tuo PC o server se sai cosa stai facendo. Puoi scaricare i binari del server [vertd_link]qui[/vertd_link] - il processo di configurazione diventerà più semplice in futuro, quindi resta sintonizzato!",
+				"more": "[vertd_link]Scopri di più[/vertd_link]"
 			},
 			"instance": {
 				"custom": "Personalizzato",
@@ -167,6 +179,11 @@
 				"auto": "Automatico (consigliato)",
 				"eu": "Falkenstein, Germania",
 				"us": "Washington, USA"
+			},
+			"custom_headers": {
+				"label": "Header personalizzati",
+				"description": "Aggiungi header personalizzati da inviare con ogni richiesta all'istanza vertd, utilizzabili per l'autenticazione o altri scopi (uno per riga).",
+				"placeholder": "Nome-Header: Valore dell'header"
 			},
 			"conversion_speed": {
 				"speeds": {
@@ -200,6 +217,77 @@
 				"files_cached_label": "File in Cache",
 				"cache_cleared": "Cache cancellata con successo!",
 				"cache_clear_error": "Impossibile cancellare la cache."
+			},
+			"site_data": {
+				"title": "Gestione dei dati del sito",
+				"description": "Cancella tutti i dati del sito, comprese le impostazioni e i file in cache, riportando VERT allo stato predefinito e ricaricando la pagina.",
+				"clear_all_data": "Cancella tutti i dati del sito",
+				"clear_all_data_confirm_title": "Cancellare tutti i dati del sito?",
+				"clear_all_data_confirm": "Tutte le impostazioni e la cache verranno reimpostate, poi la pagina verrà ricaricata. Questa operazione non può essere annullata.",
+				"clear_all_data_cancel": "Annulla",
+				"all_data_cleared": "Tutti i dati del sito sono stati cancellati! Ricaricamento della pagina...",
+				"all_data_clear_error": "Impossibile cancellare tutti i dati del sito."
+			},
+			"debug_link": "Strumenti di debug"
+		},
+		"debug": {
+			"title": "Debug",
+			"logs": {
+				"title": "Log",
+				"search_placeholder": "Cerca nei log...",
+				"count": "Voci: {count}",
+				"empty": "Nessun log da mostrare",
+				"refresh": "Aggiorna",
+				"clear": "Cancella",
+				"cleared": "Log cancellati!",
+				"levels": {
+					"all": "Tutti i livelli",
+					"log": "Log",
+					"error": "Errore"
+				}
+			},
+			"system": {
+				"title": "Informazioni di sistema",
+				"cores": "Core della CPU",
+				"memory": "Memoria del dispositivo",
+				"platform": "Piattaforma",
+				"screen": "Schermo",
+				"environment": "Ambiente",
+				"external_requests": "Richieste esterne",
+				"enabled": "Abilitate",
+				"disabled": "Disabilitate"
+			},
+			"converters": {
+				"title": "Convertitori",
+				"formats": "Formati",
+				"statuses": {
+					"idle": "Non inizializzato",
+					"downloading": "Download in corso",
+					"initializing": "Inizializzazione in corso",
+					"ready": "Pronto",
+					"partially_ready": "Parzialmente pronto",
+					"error": "Errore"
+				}
+			},
+			"storage": {
+				"registration": "Service worker",
+				"registered": "Registrato",
+				"controller": "Controller SW",
+				"controlled": "Attivo",
+				"cache_size": "Dimensione della cache",
+				"cache_files": "File in cache",
+				"quota_used": "Spazio utilizzato",
+				"quota_available": "Disponibile"
+			},
+			"tools": {
+				"title": "Strumenti di debug",
+				"report_title": "Segnalazione bug",
+				"report_description": "Raccogli le informazioni di sistema insieme ai tuoi log da condividere con gli sviluppatori a scopo di debug. Può contenere nomi dei file, formati e altre informazioni sulle tue conversioni.",
+				"copy_report": "Copia report",
+				"download_report": "Scarica report",
+				"report_copied": "Report copiato negli appunti!",
+				"report_copy_error": "Impossibile copiare il report.",
+				"report_downloaded": "Report scaricato!"
 			}
 		}
 	},
@@ -264,5 +352,8 @@
 			"no_audio": "Nessuno *stream* audio trovato.",
 			"invalid_rate": "Frequenza di campionamento specificata non valida: {rate}Hz"
 		}
+	},
+	"toast": {
+		"insecure_context": "Stai visitando VERT in un contesto non sicuro (ad esempio tramite HTTP invece di HTTPS). Alcune funzionalità potrebbero non funzionare come previsto."
 	}
 }
