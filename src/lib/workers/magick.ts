@@ -85,6 +85,12 @@ const handleMessage = async (
 			if (specialResult) return specialResult;
 
 			const parsedInput = await handleSpecialInput(from, buffer);
+			if (parsedInput && to === ".png") {
+				return {
+					type: "finished",
+					output: parsedInput,
+				};
+			}
 			const img = parsedInput
 				? MagickImage.create(
 						parsedInput,
@@ -155,6 +161,19 @@ const handleSpecialInput = async (
 			return await renderDicomToPng(new Uint8Array(buffer));
 		} catch (error) {
 			throw new Error(`Failed to parse DICOM: ${formatError(error)}`);
+		}
+	}
+
+	if (from === ".heic" || from === ".heif") {
+		try {
+			const { renderHeicToPng } = await import("#lib/util/parse/heic");
+			return await renderHeicToPng(new Uint8Array(buffer));
+		} catch (error) {
+			// fall back to ImageMagick's HEIC decoder as a last resort
+			console.error(
+				`error parsing HEIC with libheif: ${formatError(error)}`,
+			);
+			return null;
 		}
 	}
 

@@ -46,7 +46,7 @@ export class MagickConverter extends Converter {
 		new FormatInfo("svgz", true, true),
 		new FormatInfo("jxl", true, true),
 		new FormatInfo("avif", true, true),
-		new FormatInfo("heic", true, false), // seems to be unreliable? HEIC/HEIF is very weird if it will actually work
+		new FormatInfo("heic", true, false),
 		new FormatInfo("heif", true, false),
 		new FormatInfo("mpo", true, false),
 		new FormatInfo("ico", true, true),

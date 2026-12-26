@@ -9,7 +9,7 @@ import { ToastManager } from "#lib/util/toast.svelte";
 import VipsWorker from "#lib/workers/vips?worker&url";
 import { browser } from "$app/env";
 import { SvelteMap } from "svelte/reactivity";
-import { Converter, formatDuration } from "../converter.svelte";
+import { Converter, formatDuration, FormatInfo } from "../converter.svelte";
 import {
 	VIPS_OPAQUE_FORMATS,
 	VIPS_QUALITY_FORMATS,
@@ -24,7 +24,12 @@ export class VipsConverter extends Converter {
 
 	private workerCancellation = new SvelteMap<Worker, AbortController>();
 
-	public supportedFormats = vipsFormats;
+	public supportedFormats = [
+		...vipsFormats, 
+		// both decoded via libheif-js, vips' dynamic module for heic is buggy still
+		new FormatInfo("heic", true, false),
+		new FormatInfo("heif", true, false)
+	];
 
 	public readonly reportsProgress = false;
 
