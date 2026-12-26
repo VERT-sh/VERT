@@ -15,6 +15,10 @@ import { MAX_ARRAY_BUFFER_SIZE } from "#lib/store/index.svelte";
 import { conversionConcurrency } from "#lib/util/consts";
 import { formatError } from "#lib/util/error";
 import { formatFilename } from "#lib/util/file";
+import {
+	FILE_TYPE_FORCE_KEEP,
+	FILE_TYPE_ALIASES,
+} from "#lib/util/file-type";
 import { error, log } from "#lib/util/logger.svelte";
 import { detectImageAnimation } from "#lib/util/parse/image-animation";
 import { readSettings } from "#lib/util/settings";
@@ -413,36 +417,8 @@ export class VertFile {
 
 			if (!this.fileType) return;
 
-			// formats that may be misidentified as generic container (e.g. xml-based formats like fb2, opml, jats, etc.)
-			const forceKeep: Record<string, string> = {
-				// original: expected
-				mpo: "mpo",
-				fb2: "fb2",
-				opml: "opml",
-				jats: "jats",
-				kar: "kar",
-				rmi: "rmi",
-				m4b: "m4b",
-				aifc: "aifc",
-				aiff: "aiff",
-				svg: "svg",
-				svgz: "svgz",
-			};
-			const aliases: Record<string, string> = {
-				// original: alias
-				jpg: "jpeg",
-				jfif: "jpeg",
-				jpe: "jpeg",
-				tif: "tiff",
-				ogx: "ogv",
-				wmv: "asf",
-				wma: "asf",
-				mpg: "mpeg",
-				mpe: "mpeg",
-				mpv: "mpeg",
-				midi: "mid",
-				aif: "aiff",
-			};
+			const forceKeep = FILE_TYPE_FORCE_KEEP;
+			const aliases = FILE_TYPE_ALIASES;
 			const fileExtension = this.originalFrom.slice(1);
 			const isPngContainer =
 				this.fileType.ext === "png" || this.fileType.ext === "apng";

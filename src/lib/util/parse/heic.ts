@@ -1,3 +1,4 @@
+// TODO: handle multiple images in HEIC?
 export async function renderHeicToPng(buffer: Uint8Array): Promise<Uint8Array> {
 	const libheif = (await import("libheif-js/wasm-bundle")).default;
 	const { encode } = await import("fast-png");
