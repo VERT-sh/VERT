@@ -87,7 +87,6 @@ export default defineConfig(({ command }) => {
 			],
 		},
 		server: {
-			https: true,
 			headers: {
 				"Cross-Origin-Embedder-Policy": "credentialless",
 				"Cross-Origin-Opener-Policy": "same-origin",
