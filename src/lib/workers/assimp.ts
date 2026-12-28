@@ -1,6 +1,7 @@
 import { isModelEntry } from "#lib/converters/assimp/model-entries";
 import type { WorkerMessage } from "#lib/types";
 import { formatError } from "#lib/util/error";
+import { fileStem } from "#lib/util/file.ts";
 import { unzipSync, zipSync } from "fflate";
 import type { AssimpFile, ExportFormat, ResolveFile } from "libassimp";
 
@@ -122,8 +123,7 @@ const handleMessage = async (
 				}
 
 				// name output file after input filename, not inner entry
-				const outputStem =
-					input.file.name.replace(/\.[^/.]+$/, "") || "model";
+				const outputStem = fileStem(input.file.name) || "model";
 
 				if (files.length === 1) {
 					const out = files[0];

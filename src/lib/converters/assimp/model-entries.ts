@@ -1,3 +1,5 @@
+import { fileExtension } from "#lib/util/file.ts";
+
 // can't identify the model file by extension alone
 export const AMBIGUOUS_MODEL_EXTS = new Set([
 	"xml",
@@ -50,11 +52,8 @@ export function isModelEntry(
 	filename: string,
 	importExts: Set<string>,
 ): boolean {
-	const base = filename.replace(/\\/g, "/").split("/").pop() ?? filename;
-	const dot = base.lastIndexOf(".");
-	if (dot === -1) return false;
-	const ext = base.slice(dot + 1).toLowerCase();
-	return importExts.has(ext) && !AMBIGUOUS_MODEL_EXTS.has(ext);
+	const ext = fileExtension(filename);
+	return ext !== "" && importExts.has(ext) && !AMBIGUOUS_MODEL_EXTS.has(ext);
 }
 
 // checks if the filename has an extension that is a known sidecar extension and not a model extension
@@ -62,10 +61,8 @@ export function isSidecarEntry(
 	filename: string,
 	modelExts: Set<string>,
 ): boolean {
-	const base = filename.replace(/\\/g, "/").split("/").pop() ?? filename;
-	const dot = base.lastIndexOf(".");
-	if (dot === -1) return false;
-	const ext = base.slice(dot + 1).toLowerCase();
+	const ext = fileExtension(filename);
+	if (ext === "") return false;
 	if (modelExts.has(ext)) return false; // a second model, not a sidecar
 	return SIDECAR_EXTS.has(ext);
 }

@@ -17,7 +17,7 @@ import { baseLocale, setLocale } from "#lib/paraglide/runtime";
 import { VertFile } from "#lib/types";
 import { conversionConcurrency, GB } from "#lib/util/consts";
 import { formatError } from "#lib/util/error";
-import { formatFilename } from "#lib/util/file";
+import { fileExtension, fileStem, formatFilename } from "#lib/util/file";
 import { error, log } from "#lib/util/logger.svelte";
 import { readSettings } from "#lib/util/settings";
 import { ToastManager } from "#lib/util/toast.svelte";
@@ -39,9 +39,8 @@ const getImageFormats = (): Set<string> => {
 };
 
 const zipExtension = (filename: string): string => {
-	const base = filename.replace(/\\/g, "/").split("/").pop() ?? filename;
-	const dot = base.lastIndexOf(".");
-	return dot === -1 ? "" : base.slice(dot).toLowerCase();
+	const ext = fileExtension(filename);
+	return ext === "" ? "" : `.${ext}`;
 };
 
 // detect a media sequence zip (frameSequence or DASH) from its members
@@ -355,7 +354,7 @@ class Files {
 				.every((e) => isSidecarEntry(e.filename, modelExts));
 			if (modelEntries.length === 1 && allOthersSidecars) {
 				input.isModelZip = true;
-				const mainExt = `.${modelEntries[0].filename.split(".").pop()?.toLowerCase() ?? ""}`;
+				const mainExt = `.${fileExtension(modelEntries[0].filename)}`;
 				input.from = mainExt;
 				input.converters = assimpConverter
 					? [assimpConverter]
@@ -794,10 +793,9 @@ class Files {
 			const isDuplicate =
 				filenames.filter((name) => name === filename).length > 1;
 			if (isDuplicate) {
-				const nameParts = filename.lastIndexOf(".");
-				const nameWithoutExt = filename.substring(0, nameParts);
-				const ext = filename.substring(nameParts);
-				filename = `${nameWithoutExt} (${i + 1})${ext}`;
+				const ext = fileExtension(filename);
+				const nameWithoutExt = fileStem(filename);
+				filename = `${nameWithoutExt} (${i + 1})${ext === "" ? "" : `.${ext}`}`;
 			}
 
 			totalSize += result.file.size;

@@ -1,5 +1,6 @@
 import { m } from "#lib/paraglide/messages";
 import { VertFile, type WorkerMessage } from "#lib/types";
+import { fileStem } from "#lib/util/file.ts";
 import { ToastManager } from "#lib/util/toast.svelte";
 import SpessaSynthWorker from "#lib/workers/spessasynth?worker&url";
 import { browser } from "$app/env";
@@ -112,8 +113,7 @@ export class SpessaSynthConverter extends Converter {
 				this.log(
 					`converted ${input.name} (${input.id}) to ${to} in ${formatDuration(performance.now() - startedAt)}`,
 				);
-				const outputName =
-					input.name.split(".").slice(0, -1).join(".") + to;
+				const outputName = fileStem(input.name) + to;
 				return new VertFile(
 					new File([res.output as unknown as BlobPart], outputName),
 					to,

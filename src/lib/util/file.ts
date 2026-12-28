@@ -53,20 +53,31 @@ export function ignoreEntry(filename: string): boolean {
 	);
 }
 
+function basename(filename: string): string {
+	return filename.replace(/\\/g, "/").split("/").pop() ?? filename;
+}
+
+export function fileExtension(filename: string): string {
+	const base = basename(filename);
+	const dot = base.lastIndexOf(".");
+	return dot === -1 ? "" : base.slice(dot + 1).toLowerCase();
+}
+
+export function fileStem(filename: string): string {
+	const base = basename(filename);
+	const dot = base.lastIndexOf(".");
+	return dot === -1 ? base : base.slice(0, dot);
+}
+
 export function formatFilename(format: string, file: File | string) {
 	const now = new Date();
 	const iso = now.toISOString();
 	const date = iso.split("T")[0];
 	const time = iso.split("T")[1].split(".")[0].replace(/:/g, "-");
 	const unix = now.getTime().toString();
-	const baseName =
-		typeof file === "string"
-			? file.replace(/\.[^/.]+$/, "")
-			: file.name.replace(/\.[^/.]+$/, "");
-	const originalExtension =
-		typeof file === "string"
-			? file.split(".").pop()!
-			: file.name.split(".").pop()!;
+	const name = typeof file === "string" ? file : file.name;
+	const baseName = fileStem(name);
+	const originalExtension = fileExtension(name);
 
 	return format
 		.replace(/%datetime%/g, iso)

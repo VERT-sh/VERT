@@ -14,7 +14,7 @@ import { addDialog } from "#lib/store/DialogProvider";
 import { MAX_ARRAY_BUFFER_SIZE } from "#lib/store/index.svelte";
 import { conversionConcurrency } from "#lib/util/consts";
 import { formatError } from "#lib/util/error";
-import { formatFilename } from "#lib/util/file";
+import { fileExtension, fileStem, formatFilename } from "#lib/util/file";
 import { FILE_TYPE_ALIASES, FILE_TYPE_FORCE_KEEP } from "#lib/util/file-type";
 import { error, log } from "#lib/util/logger.svelte";
 import { detectImageAnimation } from "#lib/util/parse/image-animation";
@@ -153,14 +153,15 @@ export class VertFile {
 	private fileTypeCheck: Promise<void> | null = null;
 
 	constructor(file: File, to: string, blobUrl?: string) {
-		const ext = file.name.split(".").pop();
+		const ext = fileExtension(file.name);
+		const stem = fileStem(file.name);
 		const newFile = new File(
 			[file],
-			`${file.name.split(".").slice(0, -1).join(".")}.${ext?.toLowerCase()}`,
+			ext === "" ? file.name : `${stem}.${ext}`,
 		);
 		this.file = newFile;
 		this.name = newFile.name;
-		this.from = ("." + ext || "").toLowerCase();
+		this.from = ext === "" ? "" : `.${ext}`;
 		this.originalFrom = this.from;
 		this.to = to.startsWith(".") ? to : `.${to}`;
 		this.converters = converters.filter((c) =>

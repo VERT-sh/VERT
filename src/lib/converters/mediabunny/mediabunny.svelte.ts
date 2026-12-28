@@ -7,6 +7,7 @@ import type {
 	SettingCategories,
 	SettingDefinition,
 } from "#lib/types/conversion-settings";
+import { fileStem } from "#lib/util/file.ts";
 import { ToastManager } from "#lib/util/toast.svelte";
 import { browser } from "$app/env";
 import { registerAacEncoder } from "@mediabunny/aac-encoder";
@@ -354,7 +355,7 @@ export class MediabunnyConverter extends Converter {
 		this.log(`converting ${file.name} (${file.id}) to ${to}`);
 		const startedAt = performance.now();
 		const toFormat = to.startsWith(".") ? to.slice(1) : to;
-		const originalName = file.file.name.split(".").slice(0, -1).join(".");
+		const originalName = fileStem(file.file.name);
 		const outputFilename = `${originalName}.${toFormat}`;
 
 		this.throwIfCancelled(file);

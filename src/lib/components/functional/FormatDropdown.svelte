@@ -22,7 +22,7 @@
 	import FancyInput from "./FancyInput.svelte";
 	import Tooltip from "../visual/Tooltip.svelte";
 	import { vertdSizeLimit } from "#lib/sections/settings/vertdSettings.svelte";
-	import { formatBytes } from "#lib/util/file";
+	import { fileExtension, formatBytes } from "#lib/util/file";
 	import {
 		animatedImageFormats,
 		getCodecs,
@@ -529,7 +529,7 @@
 					const f = new File([new Uint8Array(data)], filename, {
 						type: "application/octet-stream",
 					});
-					const ext = filename.split(".").pop() ?? "";
+					const ext = `.${fileExtension(filename)}`;
 					return new VertFile(f, ext);
 				} catch {
 					return null;

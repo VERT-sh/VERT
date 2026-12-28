@@ -7,6 +7,7 @@ import type {
 	SettingCategories,
 	SettingDefinition,
 } from "#lib/types/conversion-settings";
+import { fileExtension, fileStem } from "#lib/util/file";
 import { detectImageAnimation } from "#lib/util/parse/image-animation";
 import { browser } from "$app/env";
 import { FFmpeg } from "@ffmpeg/ffmpeg";
@@ -371,8 +372,7 @@ export class FFmpegVideoConverter extends BaseFFmpegConverter {
 				this.throwIfCancelled(input);
 			}
 
-			const outputFileName =
-				input.name.split(".").slice(0, -1).join(".") + to;
+			const outputFileName = fileStem(input.name) + to;
 			const outBuf = new Uint8Array(output).buffer;
 			this.log(
 				`converted ${input.name} (${input.id}) to ${to} in ${formatDuration(performance.now() - startedAt)}`,
@@ -728,9 +728,8 @@ export class FFmpegVideoConverter extends BaseFFmpegConverter {
 		for (const [index, entry] of entries.entries()) {
 			this.throwIfCancelled(input);
 
-			const filename = entry.filename.split("/").pop() ?? entry.filename;
-			const ext = filename.split(".").pop()?.toLowerCase();
-			if (!ext) continue;
+			const ext = fileExtension(entry.filename);
+			if (ext === "") continue;
 
 			const name = `img${String(index + 1).padStart(5, "0")}.${ext}`;
 			await ffmpeg.writeFile(name, entry.data);

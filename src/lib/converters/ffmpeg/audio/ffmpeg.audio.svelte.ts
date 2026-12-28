@@ -7,6 +7,7 @@ import type {
 	SettingCategories,
 	SettingDefinition,
 } from "#lib/types/conversion-settings";
+import { fileStem } from "#lib/util/file.ts";
 import { browser } from "$app/env";
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { FormatInfo, formatDuration } from "../../converter.svelte";
@@ -282,8 +283,7 @@ export class FFmpegConverter extends BaseFFmpegConverter {
 				if (!output || output.length === 0)
 					throw new Error("empty file returned");
 
-				const outputFileName =
-					input.name.split(".").slice(0, -1).join(".") + to;
+				const outputFileName = fileStem(input.name) + to;
 				this.log(
 					`read ${outputFileName} (${input.id}) from ffmpeg virtual fs`,
 				);
@@ -525,8 +525,7 @@ const handleSpecialOutput = async (
 			sampleRate,
 			channels,
 		);
-		const outputFileName =
-			input.name.split(".").slice(0, -1).join(".") + ".qoa";
+		const outputFileName = fileStem(input.name) + ".qoa";
 		return new VertFile(
 			new File([new Uint8Array(qoaBytes)], outputFileName),
 			".qoa",
