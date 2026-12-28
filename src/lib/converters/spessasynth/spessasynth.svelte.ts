@@ -4,7 +4,13 @@ import { ToastManager } from "#lib/util/toast.svelte";
 import SpessaSynthWorker from "#lib/workers/spessasynth?worker&url";
 import { browser } from "$app/env";
 import { SvelteMap } from "svelte/reactivity";
-import { Converter, FormatInfo, formatDuration } from "../converter.svelte";
+import {
+	Converter,
+	formatDuration,
+	FormatInfo,
+	waitForWorkerMessage,
+	WORKER_READY_TIMEOUT,
+} from "../converter.svelte";
 
 // can't convert between MIDI and SoundFonts ofc, so they are "separate converters" but both use the same worker
 export type SpessaSynthKind = "midi" | "soundfont";
@@ -45,7 +51,10 @@ export class SpessaSynthConverter extends Converter {
 	protected async download(): Promise<void> {
 		const worker = new Worker(SpessaSynthWorker, { type: "module" });
 		try {
-			await this.waitForMessage(worker, "ready", 10000);
+			await waitForWorkerMessage(worker, {
+				type: "ready",
+				timeout: WORKER_READY_TIMEOUT,
+			});
 			this.ready = true;
 			this.status = "ready";
 			this.log(`spessasynth worker initialised`);
@@ -79,7 +88,10 @@ export class SpessaSynthConverter extends Converter {
 		this.activeConversions.set(input.id, worker);
 
 		try {
-			await this.waitForMessage(worker, "ready", 10000);
+			await waitForWorkerMessage(worker, {
+				type: "ready",
+				timeout: WORKER_READY_TIMEOUT,
+			});
 
 			const convertMsg: WorkerMessage = {
 				type: "convert",
@@ -95,7 +107,7 @@ export class SpessaSynthConverter extends Converter {
 			};
 			worker.postMessage(convertMsg);
 
-			const res = await this.waitForMessage(worker);
+			const res = await waitForWorkerMessage(worker);
 			if (res.type === "finished") {
 				this.log(
 					`converted ${input.name} (${input.id}) to ${to} in ${formatDuration(performance.now() - startedAt)}`,
@@ -133,42 +145,5 @@ export class SpessaSynthConverter extends Converter {
 		if (!worker) return;
 		worker.terminate();
 		this.activeConversions.delete(input.id);
-	}
-
-	private waitForMessage(
-		worker: Worker,
-		type?: string,
-		timeout = 0,
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	): Promise<any> {
-		return new Promise((resolve, reject) => {
-			let timer: ReturnType<typeof setTimeout> | undefined;
-			const onMessage = (e: MessageEvent) => {
-				if (!type || e.data.type === type) {
-					cleanup();
-					resolve(e.data);
-				} else if (e.data.type === "error") {
-					cleanup();
-					reject(new Error(e.data.error));
-				}
-			};
-			const onError = (e: ErrorEvent) => {
-				cleanup();
-				reject(new Error(`Worker error: ${e.message}`));
-			};
-			const cleanup = () => {
-				worker.removeEventListener("message", onMessage);
-				worker.removeEventListener("error", onError);
-				if (timer) clearTimeout(timer);
-			};
-
-			worker.addEventListener("message", onMessage);
-			worker.addEventListener("error", onError);
-			if (timeout)
-				timer = setTimeout(() => {
-					cleanup();
-					reject(new Error(`Worker timeout after ${timeout}ms`));
-				}, timeout);
-		});
 	}
 }

@@ -92,15 +92,12 @@ const handleMessage = async (
 				message.conversionSettings || "{}",
 			) as ConversionSettings;
 
-			let buffer = new Uint8Array(
-				await message.input.file.arrayBuffer(),
-			);
+			let buffer = new Uint8Array(await message.input.file.arrayBuffer());
 
 			if (from === ".heic" || from === ".heif") {
 				try {
-					const { renderHeicToPng } = await import(
-						"#lib/util/parse/heic"
-					);
+					const { renderHeicToPng } =
+						await import("#lib/util/parse/heic");
 					const pngBytes = await renderHeicToPng(buffer);
 					if (to === ".png") {
 						return { type: "finished", output: pngBytes };

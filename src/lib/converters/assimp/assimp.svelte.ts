@@ -5,7 +5,12 @@ import { ToastManager } from "#lib/util/toast.svelte";
 import AssimpWorker from "#lib/workers/assimp?worker&url";
 import { browser } from "$app/env";
 import { SvelteMap } from "svelte/reactivity";
-import { Converter, formatDuration } from "../converter.svelte";
+import {
+	Converter,
+	formatDuration,
+	waitForWorkerMessage,
+	WORKER_LOAD_TIMEOUT,
+} from "../converter.svelte";
 import { assimpFormats } from "./formats";
 
 export class AssimpConverter extends Converter {
@@ -29,15 +34,13 @@ export class AssimpConverter extends Converter {
 	protected async download(): Promise<void> {
 		const worker = new Worker(AssimpWorker, { type: "module" });
 		try {
-			await this.waitForMessage(
-				worker,
-				"loaded",
-				120000,
-				undefined,
-				() => {
+			await waitForWorkerMessage(worker, {
+				type: "loaded",
+				timeout: WORKER_LOAD_TIMEOUT,
+				post: () => {
 					worker.postMessage({ type: "load", id: "init" });
 				},
-			);
+			});
 
 			this.ready = true;
 			this.status = "ready";
@@ -74,12 +77,11 @@ export class AssimpConverter extends Converter {
 
 		try {
 			worker.postMessage({ type: "load", id: input.id });
-			await this.waitForMessage(
-				worker,
-				"loaded",
-				120000,
-				cancellation.signal,
-			);
+			await waitForWorkerMessage(worker, {
+				type: "loaded",
+				timeout: WORKER_LOAD_TIMEOUT,
+				signal: cancellation.signal,
+			});
 
 			const convertMsg: WorkerMessage = {
 				type: "convert",
@@ -98,12 +100,9 @@ export class AssimpConverter extends Converter {
 			};
 			worker.postMessage(convertMsg);
 
-			const res = await this.waitForMessage(
-				worker,
-				undefined,
-				0,
-				cancellation.signal,
-			);
+			const res = await waitForWorkerMessage(worker, {
+				signal: cancellation.signal,
+			});
 			if (res.type === "finished") {
 				this.log(
 					`converted ${input.name} (${input.id}) to ${to} in ${formatDuration(performance.now() - startedAt)}`,
@@ -144,64 +143,5 @@ export class AssimpConverter extends Converter {
 		this.workerCancellation.get(worker)?.abort();
 		worker.terminate();
 		this.activeConversions.delete(input.id);
-	}
-
-	private waitForMessage<T = WorkerMessage>(
-		worker: Worker,
-		type?: string,
-		timeout?: number,
-		signal?: AbortSignal,
-		post?: () => void,
-	): Promise<T> {
-		return new Promise<T>((resolve, reject) => {
-			const onMessage = (e: MessageEvent<WorkerMessage>) => {
-				if (type && e.data.type === type) {
-					cleanup();
-					resolve(e.data as T);
-				} else if (!type) {
-					cleanup();
-					resolve(e.data as T);
-				} else if (e.data.type === "error") {
-					cleanup();
-					reject(new Error(e.data.error));
-				}
-			};
-
-			const onError = (e: ErrorEvent) => {
-				cleanup();
-				reject(new Error(`Worker error: ${e.message}`));
-			};
-
-			const onAbort = () => {
-				cleanup();
-				reject(new Error("Conversion cancelled"));
-			};
-
-			const cleanup = () => {
-				worker.removeEventListener("message", onMessage);
-				worker.removeEventListener("error", onError);
-				signal?.removeEventListener("abort", onAbort);
-				if (timeoutId) clearTimeout(timeoutId);
-			};
-
-			const timeoutId = timeout
-				? setTimeout(() => {
-						cleanup();
-						reject(
-							new Error(
-								`Assimp worker timeout after ${timeout}ms`,
-							),
-						);
-					}, timeout)
-				: undefined;
-
-			if (signal?.aborted) return onAbort();
-
-			worker.addEventListener("message", onMessage);
-			signal?.addEventListener("abort", onAbort);
-			worker.addEventListener("error", onError);
-
-			post?.();
-		});
 	}
 }

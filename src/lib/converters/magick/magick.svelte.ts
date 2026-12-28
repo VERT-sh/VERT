@@ -12,7 +12,14 @@ import { browser } from "$app/env";
 import magickWasm from "@imagemagick/magick-wasm/magick.wasm?url";
 import magickWasmX64 from "@imagemagick/magick-wasm/x64/magick.wasm?url";
 import { SvelteMap } from "svelte/reactivity";
-import { Converter, FormatInfo, formatDuration } from "../converter.svelte";
+import {
+	Converter,
+	formatDuration,
+	FormatInfo,
+	waitForWorkerMessage,
+	WORKER_LOAD_TIMEOUT,
+	WORKER_READY_TIMEOUT,
+} from "../converter.svelte";
 import { EngineVariants, type MagickVariant } from "../engine-variants.svelte";
 import { applyPriorities } from "../priority";
 import { imageFormats } from "./magick-automated";
@@ -391,7 +398,12 @@ export class MagickConverter extends Converter {
 		this.workerCancellation.set(worker, cancellation);
 
 		try {
-			await this.waitForMessage(worker, "ready", 10000);
+			await waitForWorkerMessage(worker, {
+				type: "ready",
+				timeout: WORKER_READY_TIMEOUT,
+				signal: cancellation.signal,
+				timeoutMessage: `Magick worker ready timeout after ${WORKER_READY_TIMEOUT / 1000} seconds`,
+			});
 			cancellation.signal.throwIfAborted();
 
 			const loadMsg: WorkerMessage = {
@@ -402,7 +414,12 @@ export class MagickConverter extends Converter {
 			};
 			worker.postMessage(loadMsg);
 
-			await this.waitForMessage(worker, "loaded", 30000);
+			await waitForWorkerMessage(worker, {
+				type: "loaded",
+				timeout: WORKER_LOAD_TIMEOUT,
+				signal: cancellation.signal,
+				timeoutMessage: `Magick worker initialization timeout after ${WORKER_LOAD_TIMEOUT / 1000} seconds`,
+			});
 
 			// every other format handled by magick worker
 			const conversionSettings = JSON.stringify({
@@ -426,7 +443,9 @@ export class MagickConverter extends Converter {
 			};
 			worker.postMessage(convertMsg);
 
-			const res = await this.waitForMessage(worker);
+			const res = await waitForWorkerMessage(worker, {
+				signal: cancellation.signal,
+			});
 			if (res.type === "finished") {
 				this.log(
 					`converted ${input.name} (${input.id}) to ${to} in ${formatDuration(performance.now() - startedAt)}`,
@@ -461,62 +480,6 @@ export class MagickConverter extends Converter {
 		this.workerCancellation.get(worker)?.abort();
 		worker.terminate();
 		this.activeConversions.delete(input.id);
-	}
-
-	private waitForMessage(
-		worker: Worker,
-		type?: string,
-		timeout?: number,
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	): Promise<any> {
-		const signal = this.workerCancellation.get(worker)!.signal;
-		return new Promise((resolve, reject) => {
-			let timeoutId: ReturnType<typeof setTimeout> | undefined;
-			const cleanup = () => {
-				worker.removeEventListener("message", onMessage);
-				worker.removeEventListener("error", onError);
-				signal.removeEventListener("abort", onAbort);
-				if (timeoutId !== undefined) clearTimeout(timeoutId);
-			};
-			const onAbort = () => {
-				cleanup();
-				reject(signal.reason);
-			};
-			const onMessage = (e: MessageEvent) => {
-				if (type && e.data.type === type) {
-					cleanup();
-					resolve(e.data);
-				} else if (!type) {
-					cleanup();
-					resolve(e.data);
-				} else if (e.data.type === "error") {
-					cleanup();
-					reject(new Error(e.data.error));
-				}
-			};
-
-			const onError = (e: ErrorEvent) => {
-				cleanup();
-				reject(new Error(`Worker error: ${e.message}`));
-			};
-
-			if (signal.aborted) {
-				onAbort();
-				return;
-			}
-			signal.addEventListener("abort", onAbort);
-			worker.addEventListener("message", onMessage);
-			worker.addEventListener("error", onError);
-			if (timeout !== undefined)
-				timeoutId = setTimeout(() => {
-					cleanup();
-					reject(
-						new Error(
-							`Magick worker ${type === "ready" ? "ready" : "initialization"} timeout after ${timeout / 1000} seconds`,
-						),
-					);
-				}, timeout);
-		});
 	}
 
 	private async svgToImage(input: VertFile): Promise<Blob> {

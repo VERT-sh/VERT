@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import type { VertFile } from "#lib/types";
+import type { VertFile, WorkerMessage } from "#lib/types";
 import type {
 	ConversionSettings,
 	NormalizedSettings,
@@ -9,6 +9,77 @@ import type {
 import { error, log } from "#lib/util/logger.svelte";
 import { SvelteSet } from "svelte/reactivity";
 import { canonicalCodecName, codecLabel } from "./codec-labels";
+
+export const WORKER_READY_TIMEOUT = 10_000;
+export const WORKER_LOAD_TIMEOUT = 60_000;
+
+export function waitForWorkerMessage<T = WorkerMessage>(
+	worker: Worker,
+	{
+		type,
+		timeout,
+		signal,
+		post,
+		timeoutMessage,
+	}: {
+		type?: string;
+		timeout?: number;
+		signal?: AbortSignal;
+		post?: () => void;
+		timeoutMessage?: string;
+	} = {},
+): Promise<T> {
+	return new Promise<T>((resolve, reject) => {
+		const cleanup = () => {
+			worker.removeEventListener("message", onMessage);
+			worker.removeEventListener("error", onError);
+			signal?.removeEventListener("abort", onAbort);
+			if (timeoutId !== undefined) clearTimeout(timeoutId);
+		};
+		const onMessage = (e: MessageEvent<WorkerMessage>) => {
+			if (type && e.data.type === type) {
+				cleanup();
+				resolve(e.data as T);
+			} else if (!type) {
+				cleanup();
+				resolve(e.data as T);
+			} else if (e.data.type === "error") {
+				cleanup();
+				reject(new Error(e.data.error));
+			}
+		};
+		const onError = (e: ErrorEvent) => {
+			cleanup();
+			reject(new Error(`Worker error: ${e.message}`));
+		};
+		const onAbort = () => {
+			cleanup();
+			reject(signal!.reason);
+		};
+
+		let timeoutId: ReturnType<typeof setTimeout> | undefined;
+		if (timeout !== undefined && timeout > 0) {
+			timeoutId = setTimeout(() => {
+				cleanup();
+				reject(
+					new Error(
+						timeoutMessage ?? `Worker timeout after ${timeout}ms`,
+					),
+				);
+			}, timeout);
+		}
+
+		if (signal?.aborted) {
+			onAbort();
+			return;
+		}
+		worker.addEventListener("message", onMessage);
+		worker.addEventListener("error", onError);
+		signal?.addEventListener("abort", onAbort);
+
+		post?.();
+	});
+}
 
 export type WorkerStatus =
 	| "idle" // not initialized yet (nothing downloaded)

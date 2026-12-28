@@ -4,7 +4,13 @@ import { ToastManager } from "#lib/util/toast.svelte";
 import PandocWorker from "#lib/workers/pandoc?worker&url";
 import { browser } from "$app/env";
 import pandocWasm from "pandoc-wasm/wasm?url";
-import { Converter, FormatInfo, formatDuration } from "../converter.svelte";
+import {
+	Converter,
+	formatDuration,
+	FormatInfo,
+	waitForWorkerMessage,
+	WORKER_LOAD_TIMEOUT,
+} from "../converter.svelte";
 
 export class PandocConverter extends Converter {
 	public name = "pandoc";
@@ -69,14 +75,16 @@ export class PandocConverter extends Converter {
 				id: file.id,
 			};
 			worker.postMessage(loadMsg);
-			const loaded = await waitForMessage(
-				worker,
-				AbortSignal.any([
+			const loaded = await waitForWorkerMessage<
+				WorkerMessage & { errorKind?: string }
+			>(worker, {
+				type: "loaded",
+				timeout: WORKER_LOAD_TIMEOUT,
+				signal: AbortSignal.any([
 					cancellation.signal,
-					AbortSignal.timeout(30_000),
+					AbortSignal.timeout(WORKER_LOAD_TIMEOUT),
 				]),
-				"loaded",
-			);
+			});
 			if (loaded.type === "error") throw new Error(loaded.error);
 			cancellation.signal.throwIfAborted();
 			const convertMsg: WorkerMessage = {
@@ -92,7 +100,14 @@ export class PandocConverter extends Converter {
 				conversionSettings: "", // no settings for pandoc yet
 			};
 			worker.postMessage(convertMsg);
-			const result = await waitForMessage(worker, cancellation.signal);
+			const result = await waitForWorkerMessage<
+				(
+					| Extract<WorkerMessage, { type: "finished" }>
+					| Extract<WorkerMessage, { type: "error" }>
+				) & { errorKind?: string }
+			>(worker, {
+				signal: cancellation.signal,
+			});
 			if (result.type === "error") {
 				const error = result.error.toString();
 				switch (result.errorKind) {
@@ -131,7 +146,7 @@ export class PandocConverter extends Converter {
 				`converted ${file.name} (${file.id}) to ${to} in ${formatDuration(performance.now() - startedAt)}`,
 			);
 			return new VertFile(
-				new File([result.output], file.name),
+				new File([result.output as unknown as BlobPart], file.name),
 				result.zip ? ".zip" : to,
 			);
 		} finally {
@@ -178,39 +193,4 @@ export class PandocConverter extends Converter {
 		new FormatInfo("jats", true, true),
 		new FormatInfo("adoc", false, true),
 	];
-}
-
-function waitForMessage(
-	worker: Worker,
-	signal: AbortSignal,
-	type?: string,
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-): Promise<any> {
-	return new Promise((resolve, reject) => {
-		const cleanup = () => {
-			worker.removeEventListener("message", onMessage);
-			worker.removeEventListener("error", onError);
-			signal.removeEventListener("abort", onAbort);
-		};
-		const onAbort = () => {
-			cleanup();
-			reject(signal.reason);
-		};
-		const onMessage = (e: MessageEvent) => {
-			if (type && e.data.type !== type && e.data.type !== "error") return;
-			cleanup();
-			resolve(e.data);
-		};
-		const onError = (e: ErrorEvent) => {
-			cleanup();
-			reject(new Error(`Worker error: ${e.message}`));
-		};
-		if (signal.aborted) {
-			onAbort();
-			return;
-		}
-		signal.addEventListener("abort", onAbort);
-		worker.addEventListener("message", onMessage);
-		worker.addEventListener("error", onError);
-	});
 }
