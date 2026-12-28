@@ -15,10 +15,7 @@ import { MAX_ARRAY_BUFFER_SIZE } from "#lib/store/index.svelte";
 import { conversionConcurrency } from "#lib/util/consts";
 import { formatError } from "#lib/util/error";
 import { formatFilename } from "#lib/util/file";
-import {
-	FILE_TYPE_FORCE_KEEP,
-	FILE_TYPE_ALIASES,
-} from "#lib/util/file-type";
+import { FILE_TYPE_ALIASES, FILE_TYPE_FORCE_KEEP } from "#lib/util/file-type";
 import { error, log } from "#lib/util/logger.svelte";
 import { detectImageAnimation } from "#lib/util/parse/image-animation";
 import { readSettings } from "#lib/util/settings";
@@ -122,6 +119,7 @@ export class VertFile {
 	public isAnimatedImage = $state(false);
 	public animationOutput = $state<"animated" | "frames">("animated");
 	public isZip = $state(() => this.from === ".zip");
+	public isModelZip = $state(false);
 
 	public conversionSettings = $state<ConversionSettings>({}); // empty object / key = default
 	public progress = $state(0);
@@ -405,6 +403,16 @@ export class VertFile {
 	}
 
 	private async detectFileType() {
+		// skip detection if the file is a model zip, since it will be handled by the assimp worker
+		if (this.isModelZip) {
+			this.converters = converters.filter((converter) =>
+				converter.formatStrings().includes(this.from),
+			);
+			if (!this.hasAvailableConverter(this.from, this.to))
+				this.to = this.defaultTargetFormat();
+			return;
+		}
+
 		const detectionEnabled =
 			readSettings<{ fileTypeDetection?: boolean }>().fileTypeDetection ??
 			true;

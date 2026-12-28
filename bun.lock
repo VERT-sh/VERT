@@ -31,6 +31,7 @@
         "fflate": "^0.8.3",
         "file-type": "^22.3.0",
         "image-meta": "^0.3.1",
+        "libassimp": "^0.5.0",
         "libheif-js": "^1.23.7",
         "mediabunny": "^1.66.0",
         "music-metadata": "^12.5.0",
@@ -688,6 +689,14 @@
     "launder": ["launder@1.7.2", "", { "dependencies": { "dayjs": "^1.11.23" } }, "sha512-DLg3HPnHUfBi5/MxMLmJD12dmlMpFEC2HgMW6vkZ/9JR0RU00kXoRGvDxAvFmdO0o610OA77i4FgNTLucmhDVg=="],
 
     "levn": ["levn@0.4.1", "", { "dependencies": { "prelude-ls": "^1.2.1", "type-check": "~0.4.0" } }, "sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ=="],
+
+    "libassimp": ["libassimp@0.5.0", "", { "optionalDependencies": { "libassimp-darwin-arm64": "0.5.0", "libassimp-linux-x64-gnu": "0.5.0", "libassimp-win32-x64-msvc": "0.5.0" } }, "sha512-8Sz749U8RfXPt2XrGLM0Yq33Hzb+9gxtvQEgc/ifdD+XujQmTPEPDWx6Aaq/5/I+M41eh0ko8yoYaFSV82axGA=="],
+
+    "libassimp-darwin-arm64": ["libassimp-darwin-arm64@0.5.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-AzkfwhpgW3oV/2Ya36FZCaEtkqIZ4IAxgMmWuyUzd9I3vLLwRpSWbl/yF0n6rVOs9rQuoWQ6Kp/7vHIKKYlQTw=="],
+
+    "libassimp-linux-x64-gnu": ["libassimp-linux-x64-gnu@0.5.0", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-czYs+6akX/17iKR9AMkr4LItPiYBTZPOObcOy1BYyrpghluxfFpd1/LITQYH+2XMff9aVEa5AXo7ylg7ClgXGg=="],
+
+    "libassimp-win32-x64-msvc": ["libassimp-win32-x64-msvc@0.5.0", "", { "os": "win32", "cpu": "x64" }, "sha512-Ewi5m1zbm2BjiUee3EpLfTWZtvN8MBk5UvvwYt3VDW6WwAGb6jkyOf0MYFpEDOQ+aJx6xF5aTAGTGvlyLJ+81A=="],
 
     "libheif-js": ["libheif-js@1.23.7", "", {}, "sha512-jX25Uc3WYfIG3w3FJAMOIsW+H1mbnjcTA9S0E+a272o4WKQNgUBXMhWpPFijvwzHU2D0nKVuNx0zJY4qYk0dwg=="],
 

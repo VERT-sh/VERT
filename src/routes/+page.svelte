@@ -200,6 +200,7 @@
 
 		<div class="mt-8 flex flex-col gap-4 md:flex-row">
 			{#if browser}
+				<!-- TODO: add 3d model card -->
 				{#each Object.entries(worker) as [key, s], i (key)}
 					{@const Icon = s.icon}
 					<div class="file-category-card flex w-full flex-col gap-4">

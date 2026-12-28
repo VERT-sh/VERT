@@ -185,6 +185,7 @@
 		if (key === "video") return m["convert.settings.tabs.video"]();
 		if (key === "audio") return m["convert.settings.tabs.audio"]();
 		if (key === "image") return m["convert.settings.tabs.image"]();
+		if (key === "model") return m["convert.settings.tabs.model"]();
 		return tab;
 	};
 

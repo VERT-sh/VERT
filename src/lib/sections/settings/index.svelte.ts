@@ -16,6 +16,7 @@ export interface DefaultFormats {
 	video: string;
 	audio: string;
 	document: string;
+	model: string;
 }
 export interface ISettings {
 	filenameFormat: string;
@@ -42,6 +43,7 @@ export class Settings {
 			video: ".mp4",
 			audio: ".mp3",
 			document: ".docx",
+			model: ".stl",
 		},
 		useDefaultFormat: false,
 		metadata: true,

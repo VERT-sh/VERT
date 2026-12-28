@@ -5,6 +5,10 @@ import {
 	converterCategories,
 	converters,
 } from "#lib/converters";
+import {
+	isModelEntry,
+	isSidecarEntry,
+} from "#lib/converters/assimp/model-entries";
 import type { Converter } from "#lib/converters/converter.svelte";
 import { priorityFor } from "#lib/converters/priority";
 import { vertdFetch } from "#lib/converters/vertd/vertd.svelte";
@@ -325,6 +329,7 @@ class Files {
 		}
 	}
 
+	// TODO: simplify ts
 	private async _handleZipFile(input: VertFile): Promise<void> {
 		const file = input.file;
 		try {
@@ -332,6 +337,53 @@ class Files {
 
 			const { extractZip } = await import("#lib/util/file");
 			const entries = await extractZip(file);
+
+			// detect 3D model archives (model + sidecars like .bin/.png) to keep as single input
+			const assimpConverter = converters.find((c) => c.name === "assimp");
+			const modelExts = new Set(
+				(assimpConverter?.supportedFormats ?? [])
+					.filter((f) => f.fromSupported)
+					.map((f) => f.name.replace(/^\./, "").toLowerCase()),
+			);
+			const modelEntries = entries.filter((e) =>
+				isModelEntry(e.filename, modelExts),
+			);
+
+			// extract non-sidecar files individually rather than keeping it in the input
+			const allOthersSidecars = entries
+				.filter((e) => !modelEntries.includes(e))
+				.every((e) => isSidecarEntry(e.filename, modelExts));
+			if (modelEntries.length === 1 && allOthersSidecars) {
+				input.isModelZip = true;
+				const mainExt = `.${modelEntries[0].filename.split(".").pop()?.toLowerCase() ?? ""}`;
+				input.from = mainExt;
+				input.converters = assimpConverter
+					? [assimpConverter]
+					: input.converters;
+
+				const modelFormats = categories.model?.formats ?? [];
+				input.to =
+					modelFormats.find(
+						(f) =>
+							f !== mainExt &&
+							input.hasAvailableConverter(mainExt, f),
+					) ??
+					modelFormats.find((f) => f !== mainExt) ??
+					".glb";
+
+				this.files.push(input);
+				this._addThumbnail(input);
+				this.preloadConverters(input);
+				log(["files"], `detected 3D model archive: ${file.name}`);
+				ToastManager.add({
+					type: "success",
+					message: m["convert.archive_file.detected"]({
+						type: m["convert.archive_file.model"](),
+						filename: file.name,
+					}),
+				});
+				return;
+			}
 
 			const totalEntries = entries.length;
 			log(["files"], `extracted ${totalEntries} files from zip`);

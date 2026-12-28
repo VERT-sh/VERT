@@ -236,6 +236,22 @@
 										forceHideSettings
 									/>
 								</div>
+								<div class="flex flex-col gap-2">
+									<p class="text-sm font-bold">
+										{m[
+											"settings.conversion.default_format.model"
+										]()}
+									</p>
+									<FormatDropdown
+										categories={{ model: categories.model }}
+										from=".glb"
+										bind:selected={
+											settings.defaultFormat.model
+										}
+										disabled={!settings.useDefaultFormat}
+										forceHideSettings
+									/>
+								</div>
 							</div>
 						</div>
 						<div class="flex flex-col gap-4">

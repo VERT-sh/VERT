@@ -59,6 +59,7 @@
 			"doc": "document",
 			"image": "image",
 			"archive": "archive",
+			"model": "3D model",
 			"unknown": "unknown",
 			"extract_error": "Error extracting '{filename}': {error}",
 			"conversion_failed": "Failed to convert {count} files in '{filename}'. See '{reportName}' in the archive for more information."
@@ -106,6 +107,7 @@
 			"video": "Video",
 			"doc": "Document",
 			"image": "Image",
+			"model": "3D",
 			"placeholder": "Search format",
 			"no_formats": "No formats available",
 			"no_results": "No formats match your search",
@@ -139,7 +141,8 @@
 				"general": "General",
 				"video": "Video",
 				"audio": "Audio",
-				"image": "Image"
+				"image": "Image",
+				"model": "3D model"
 			},
 			"image": {
 				"resolution": {
@@ -259,6 +262,7 @@
 			"document_file": "Document file",
 			"image_file": "Image file",
 			"archive_file": "Archive file",
+			"model_file": "3D model file",
 			"convert_file": "Convert this file",
 			"download_file": "Download this file",
 			"converter_initializing": "The {type} conversion tools are currently being downloaded. This only happens once and shouldn't take too long."
@@ -272,7 +276,7 @@
 				"no": "Cancel conversion",
 				"all_failed": "All compatible converters failed for '{filename}'. Conversion has been cancelled."
 			},
-			"unsupported_format": "Only image, video, audio, and document files are supported",
+			"unsupported_format": "Only image, video, audio, document, and 3D model files are supported",
 			"format_output_only": "This format can currently only be used as output (converted to), not as input.",
 			"worker_downloading": "The {type} converter is currently being downloaded and/or initialized, please wait a few moments.",
 			"worker_error": "The {type} converter had an error during initialization, please try again later.",
@@ -282,6 +286,7 @@
 			"doc": "document",
 			"image": "image",
 			"video": "video",
+			"model": "3D model",
 			"unknown": "unknown",
 			"vertd": {
 				"server": "what are you doing..? you're supposed to run the vertd server!",
@@ -356,7 +361,8 @@
 				"image": "Images",
 				"video": "Videos",
 				"audio": "Audio",
-				"document": "Documents"
+				"document": "Documents",
+				"model": "3D models"
 			},
 			"metadata": {
 				"label": "File metadata",
@@ -567,6 +573,7 @@
 			"ffmpeg": "Error loading FFmpeg, some features may not work as expected.",
 			"spessasynth": "Error in the MIDI / SoundFont converter, some features may not work as expected.",
 			"pandoc": "Error loading Pandoc worker, document conversion may not work as expected.",
+			"assimp": "Error in the 3D model converter, model conversion may not work as expected.",
 			"mediabunny": {
 				"init": "Error loading Mediabunny, video conversion may not work as expected.",
 				"webcodecs": "Some WebCodecs APIs are not supported in this browser, video conversion may not work as expected.",

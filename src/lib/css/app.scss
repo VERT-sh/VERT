@@ -42,6 +42,8 @@
 	--accent-blue-alt: hsl(220, 100%, 50%);
 	--accent-green: hsl(140, 70%, 74%);
 	--accent-green-alt: hsl(140, 66%, 55%);
+	--accent-orange: hsl(28, 100%, 75%);
+	--accent-orange-alt: hsl(28, 100%, 50%);
 	--accent: var(--accent-pink);
 	--accent-alt: var(--accent-pink-alt);
 	--accent-pink-transparent: hsla(303, 100%, 50%, 0);
@@ -86,6 +88,10 @@
 	--bg-gradient-green-to: hsla(140, 70%, 30%, 0);
 	--bg-gradient-green-alt-from: var(--accent-green-alt);
 	--bg-gradient-green-alt-to: hsl(140, 70%, 91%);
+	--bg-gradient-orange-from: var(--accent-orange);
+	--bg-gradient-orange-to: hsla(28, 100%, 50%, 0);
+	--bg-gradient-orange-alt-from: var(--accent-orange-alt);
+	--bg-gradient-orange-alt-to: hsl(28, 100%, 91%);
 	--bg-gradient-image-from: hsla(0, 0%, 95%, 0.5);
 	--bg-gradient-image-to: hsla(0, 0%, 95%, 1);
 
@@ -144,6 +150,16 @@
 		var(--bg-gradient-green-alt-from),
 		var(--bg-gradient-green-alt-to) 100%
 	);
+	--bg-gradient-orange: linear-gradient(
+		to bottom,
+		var(--bg-gradient-orange-from),
+		var(--bg-gradient-orange-to) 25%
+	);
+	--bg-gradient-orange-alt: linear-gradient(
+		to top,
+		var(--bg-gradient-orange-alt-from),
+		var(--bg-gradient-orange-alt-to) 100%
+	);
 	--bg-gradient-image: linear-gradient(
 		to bottom,
 		var(--bg-gradient-image-from),
@@ -173,6 +189,8 @@
 	--accent-alt: var(--accent-pink-alt);
 	--accent-green: hsl(140, 70%, 74%);
 	--accent-green-alt: hsl(140, 64%, 42%);
+	--accent-orange: hsl(28, 100%, 75%);
+	--accent-orange-alt: hsl(28, 100%, 50%);
 	--accent-pink-transparent: hsla(303, 100%, 50%, 0);
 	--accent-red-transparent: hsla(348, 100%, 50%, 0);
 	--accent-purple-transparent: hsla(264, 100%, 50%, 0);
@@ -214,6 +232,10 @@
 	--bg-gradient-green-to: hsla(140, 70%, 30%, 0);
 	--bg-gradient-green-alt-from: var(--accent-green-alt);
 	--bg-gradient-green-alt-to: hsl(140, 70%, 91%);
+	--bg-gradient-orange-from: hsla(28, 100%, 50%, 0.1);
+	--bg-gradient-orange-to: hsla(28, 100%, 50%, 0);
+	--bg-gradient-orange-alt-from: var(--accent-orange-alt);
+	--bg-gradient-orange-alt-to: hsl(28, 100%, 91%);
 	--bg-gradient-image-from: hsla(220, 5%, 12%, 0.5);
 	--bg-gradient-image-to: hsla(220, 5%, 12%, 1);
 
@@ -271,6 +293,16 @@
 		to top,
 		var(--bg-gradient-green-alt-from),
 		var(--bg-gradient-green-alt-to) 100%
+	);
+	--bg-gradient-orange: linear-gradient(
+		to bottom,
+		var(--bg-gradient-orange-from),
+		var(--bg-gradient-orange-to) 25%
+	);
+	--bg-gradient-orange-alt: linear-gradient(
+		to top,
+		var(--bg-gradient-orange-alt-from),
+		var(--bg-gradient-orange-alt-to) 100%
 	);
 	--bg-gradient-image: linear-gradient(
 		to bottom,

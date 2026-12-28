@@ -38,6 +38,8 @@ export default {
 				"accent-blue-alt": "var(--accent-blue-alt)",
 				"accent-green": "var(--accent-green)",
 				"accent-green-alt": "var(--accent-green-alt)",
+				"accent-orange": "var(--accent-orange)",
+				"accent-orange-alt": "var(--accent-orange-alt)",
 			},
 			boxShadow: {
 				panel: "var(--shadow-panel)",

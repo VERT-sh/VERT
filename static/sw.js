@@ -12,6 +12,7 @@ const WASM_URL_PATTERNS = [
 	/magick.*\.wasm$/, // magick-wasm (unneeded?)
 	/vips.*\.wasm$/, // wasm-vips (main + dynamic libs)
 	/pandoc.*\.wasm$/, // pandoc-wasm
+	/libassimp.*\.wasm$/, // libassimp
 	/\/ffmpeg-core[^/]*\.(js|wasm)$/, // ffmpeg wasm core
 ];
 

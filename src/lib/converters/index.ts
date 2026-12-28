@@ -1,5 +1,6 @@
 import type { Categories } from "#lib/types";
 import { DISABLE_ALL_EXTERNAL_REQUESTS } from "#lib/util/consts";
+import { AssimpConverter } from "./assimp/assimp.svelte";
 import type { Converter, WorkerStatus } from "./converter.svelte";
 import { FFmpegConverter } from "./ffmpeg/audio/ffmpeg.audio.svelte";
 import { FFmpegVideoConverter } from "./ffmpeg/video/ffmpeg.video.svelte";
@@ -23,6 +24,7 @@ const getConverters = (): Converter[] => {
 		new PandocConverter(),
 		new MediabunnyConverter(),
 		new FFmpegVideoConverter(),
+		new AssimpConverter(),
 	];
 
 	if (!DISABLE_ALL_EXTERNAL_REQUESTS) converters.push(new VertdConverter());
@@ -36,6 +38,7 @@ export const converterCategories = {
 	video: ["mediabunny", "vertd", "ffmpeg-video"],
 	audio: ["ffmpeg", "spessasynth-midi", "spessasynth-soundfont"],
 	doc: ["pandoc"],
+	model: ["assimp"],
 };
 
 export type ConverterCategory =
@@ -97,6 +100,17 @@ categories.doc.formats =
 		.find((c) => converterCategories.doc.includes(c.name))
 		?.supportedFormats.filter((f) => f.toSupported && f.isNative)
 		.map((f) => f.name) || [];
+
+categories.model = { formats: [], canConvertTo: [] };
+categories.model.formats = [
+	...new Set(
+		converters
+			.filter((c) => converterCategories.model.includes(c.name))
+			.flatMap((c) =>
+				c.formatStrings((f) => f.fromSupported || f.toSupported),
+			),
+	),
+];
 
 export const byNative = (format: string) => {
 	// rank native support first, then non-native, then unsupported.

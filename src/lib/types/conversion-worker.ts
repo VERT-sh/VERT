@@ -18,6 +18,7 @@ interface FinishedMessage {
 	type: "finished";
 	output: ArrayBufferLike | Uint8Array;
 	zip?: boolean;
+	outputName?: string;
 }
 
 interface LoadMessage {

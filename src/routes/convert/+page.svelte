@@ -23,9 +23,11 @@
 	import {
 		AudioLines,
 		ArchiveIcon,
+		Box,
 		BookText,
 		DownloadIcon,
 		FileArchiveIcon,
+		FileBox,
 		FileMusicIcon,
 		FileQuestionMarkIcon,
 		FileVideoCameraIcon,
@@ -50,6 +52,7 @@
 		audio: "purple",
 		video: "red",
 		doc: "green",
+		model: "orange",
 		archive: "pink",
 		unknown: "pink",
 	};
@@ -59,6 +62,7 @@
 		video: "--bg-gradient-red-alt",
 		doc: "--bg-gradient-green-alt",
 		image: "--bg-gradient-blue-alt",
+		model: "--bg-gradient-orange-alt",
 		archive: "--bg-gradient-pink-alt",
 		unknown: "--bg-gradient-pink-alt",
 	};
@@ -71,6 +75,7 @@
 		video: FilmIcon,
 		doc: BookText,
 		image: ImageIcon,
+		model: Box,
 		unknown: FileQuestionMarkIcon,
 	};
 
@@ -80,6 +85,7 @@
 		video: FileVideoCameraIcon,
 		doc: BookText,
 		image: ImageIcon,
+		model: FileBox,
 		unknown: ImageOffIcon,
 	};
 
@@ -89,6 +95,7 @@
 		video: "bg-accent-red",
 		doc: "bg-accent-green",
 		image: "bg-accent-blue",
+		model: "bg-accent-orange",
 		unknown: "bg-accent-pink",
 	};
 
@@ -194,6 +201,7 @@
 				else if (category === "audio") defaultFormat = df.audio;
 				else if (category === "video") defaultFormat = df.video;
 				else if (category === "doc") defaultFormat = df.document;
+				else if (category === "model") defaultFormat = df.model;
 
 				if (
 					defaultFormat &&
@@ -279,7 +287,9 @@
 							? m["convert.tooltips.document_file"]()
 							: fileType === "audio"
 								? m["convert.tooltips.audio_file"]()
-								: m["convert.tooltips.video_file"]()}
+								: fileType === "model"
+									? m["convert.tooltips.model_file"]()
+									: m["convert.tooltips.video_file"]()}
 				position="bottom"
 			>
 				<Icon size="24" class="flex-shrink-0" />
