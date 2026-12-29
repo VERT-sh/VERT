@@ -1,4 +1,4 @@
-const CACHE_NAME = "vert-wasm-cache-v7"; // updated when workers update
+const CACHE_NAME = "vert-wasm-cache-v8"; // updated when workers update
 
 let coepCredentialless = false;
 
@@ -14,6 +14,7 @@ const WASM_URL_PATTERNS = [
 	/pandoc.*\.wasm$/, // pandoc-wasm
 	/libassimp.*\.wasm$/, // libassimp
 	/\/ffmpeg-core[^/]*\.(js|wasm)$/, // ffmpeg wasm core
+	/woff2-[A-Za-z0-9_-]+\.wasm$/, // fonteditor-core woff2 codec wasm
 ];
 
 function shouldCacheUrl(url) {

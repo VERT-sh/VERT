@@ -4,6 +4,7 @@ import { AssimpConverter } from "./assimp/assimp.svelte";
 import type { Converter, WorkerStatus } from "./converter.svelte";
 import { FFmpegConverter } from "./ffmpeg/audio/ffmpeg.audio.svelte";
 import { FFmpegVideoConverter } from "./ffmpeg/video/ffmpeg.video.svelte";
+import { FontEditorConverter } from "./fonteditor/fonteditor.svelte";
 import { MagickConverter } from "./magick/magick.svelte";
 import { MediabunnyConverter } from "./mediabunny/mediabunny.svelte";
 import { PandocConverter } from "./pandoc/pandoc.svelte";
@@ -25,6 +26,7 @@ const getConverters = (): Converter[] => {
 		new MediabunnyConverter(),
 		new FFmpegVideoConverter(),
 		new AssimpConverter(),
+		new FontEditorConverter(),
 	];
 
 	if (!DISABLE_ALL_EXTERNAL_REQUESTS) converters.push(new VertdConverter());
@@ -37,7 +39,7 @@ export const converterCategories = {
 	image: ["libvips", "imagemagick", "vectorizer"],
 	video: ["mediabunny", "vertd", "ffmpeg-video"],
 	audio: ["ffmpeg", "spessasynth-midi", "spessasynth-soundfont"],
-	doc: ["pandoc"],
+	doc: ["pandoc", "fonteditor"],
 	model: ["assimp"],
 };
 
@@ -95,11 +97,17 @@ categories.image.formats = [
 			.flatMap((c) => c.formatStrings((f) => f.toSupported)),
 	),
 ];
-categories.doc.formats =
-	converters
-		.find((c) => converterCategories.doc.includes(c.name))
-		?.supportedFormats.filter((f) => f.toSupported && f.isNative)
-		.map((f) => f.name) || [];
+categories.doc.formats = [
+	...new Set(
+		converters
+			.filter((c) => converterCategories.doc.includes(c.name))
+			.flatMap((c) =>
+				c.supportedFormats
+					.filter((f) => f.toSupported && f.isNative)
+					.map((f) => f.name),
+			),
+	),
+];
 
 categories.model = { formats: [], canConvertTo: [] };
 categories.model.formats = [

@@ -24,6 +24,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@types/eslint": "^9.6.1",
 		"@types/node": "24",
+		"@types/pako": "^2.0.4",
 		"@types/sanitize-html": "^2.16.2",
 		"@vitejs/plugin-basic-ssl": "^2.3.0",
 		"autoprefixer": "^10.6.2",
@@ -72,6 +73,7 @@
 		"fast-png": "^8.0.0",
 		"fflate": "^0.8.3",
 		"file-type": "^22.3.0",
+		"fonteditor-core": "^2.6.3",
 		"image-meta": "^0.3.1",
 		"libassimp": "^0.5.0",
 		"libheif-js": "^1.23.7",
@@ -80,6 +82,7 @@
 		"overlayscrollbars": "^2.17.0",
 		"overlayscrollbars-svelte": "^0.5.5",
 		"p-queue": "^10.0.0",
+		"pako": "^2.1.0",
 		"pandoc-wasm": "^1.1.0",
 		"qoa-format": "^1.0.1",
 		"riff-file": "^1.0.3",
@@ -97,5 +100,8 @@
 		"core-js-pure",
 		"esbuild",
 		"protobufjs"
-	]
+	],
+	"patchedDependencies": {
+		"fonteditor-core@2.6.3": "patches/fonteditor-core@2.6.3.patch"
+	}
 }

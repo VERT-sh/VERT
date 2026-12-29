@@ -13,6 +13,7 @@ import { PUB_ENV } from "$app/env/public";
 import {
 	AudioLinesIcon,
 	BookTextIcon,
+	BoxIcon,
 	FilmIcon,
 	ImageIcon,
 	MusicIcon,
@@ -75,6 +76,16 @@ export const CONVERTER_META: Record<
 		category: "doc",
 		icon: BookTextIcon,
 		accent: "bg-accent-green",
+	},
+	fonteditor: {
+		category: "doc",
+		icon: BookTextIcon,
+		accent: "bg-accent-green",
+	},
+	assimp: {
+		category: "model",
+		icon: BoxIcon,
+		accent: "bg-accent-orange",
 	},
 	mediabunny: {
 		category: "video",

@@ -10,6 +10,8 @@ import { defineConfig, type PluginOption } from "vite";
 import wasm from "vite-plugin-wasm";
 
 const pandocPath = (path: string) => resolve("node_modules/pandoc-wasm", path);
+const fonteditorPath = (path: string) =>
+	resolve("node_modules/fonteditor-core", path);
 
 // coolify removes the .git folder but exposes commit via SOURCE_COMMIT env variable
 let commitHash = process.env.SOURCE_COMMIT
@@ -70,6 +72,10 @@ export default defineConfig(({ command }) => {
 					// regex so it also matches the "?url" query suffix (a plain string wouldn't)
 					find: /^pandoc-wasm\/wasm/,
 					replacement: pandocPath("src/pandoc.wasm"),
+				},
+				{
+					find: /^fonteditor-core\/woff2/,
+					replacement: fonteditorPath("woff2"),
 				},
 			],
 		},

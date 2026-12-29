@@ -1,7 +1,11 @@
 <script lang="ts">
 	import Uploader from "#lib/components/functional/Uploader.svelte";
 	import Tooltip from "#lib/components/visual/Tooltip.svelte";
-	import { converters, categoryStatus } from "#lib/converters";
+	import {
+		converters,
+		converterCategories,
+		categoryStatus,
+	} from "#lib/converters";
 	import { vertdLoaded } from "#lib/store/index.svelte";
 	import clsx from "clsx";
 	import {
@@ -20,20 +24,11 @@
 	import { sanitize } from "#lib/store/index.svelte";
 	import { DISABLE_ALL_EXTERNAL_REQUESTS } from "#lib/util/consts";
 
-	const getSupportedFormats = (name: string) =>
-		converters
-			.find((c) => c.name === name)
-			?.supportedFormats.map(
-				(f) =>
-					`${f.name}${f.fromSupported && f.toSupported ? "" : "*"}`,
-			)
-			.join(", ") || "none";
-
-	const getImageFormats = () =>
+	const getFormatsByConverter = (names: string[]) =>
 		Array.from(
 			new Set(
 				converters
-					.filter((c) => ["imagemagick", "libvips"].includes(c.name))
+					.filter((c) => names.includes(c.name))
 					.flatMap((c) =>
 						c.supportedFormats.map(
 							(f) =>
@@ -41,7 +36,10 @@
 						),
 					),
 			),
-		).join(", ");
+		).join(", ") || "none";
+
+	const getFormatsByCategory = (category: keyof typeof converterCategories) =>
+		getFormatsByConverter(converterCategories[category]);
 
 	const worker: {
 		[key: string]: {
@@ -60,19 +58,19 @@
 			};
 		} = {
 			Images: {
-				formats: getImageFormats(),
+				formats: getFormatsByCategory("image"),
 				icon: ImageIcon,
 				title: m["upload.cards.images"](),
 				status: categoryStatus("image"),
 			},
 			Audio: {
-				formats: getSupportedFormats("ffmpeg"),
+				formats: getFormatsByCategory("audio"),
 				icon: AudioLinesIcon,
 				title: m["upload.cards.audio"](),
 				status: categoryStatus("audio") || "idle",
 			},
 			Documents: {
-				formats: getSupportedFormats("pandoc"),
+				formats: getFormatsByCategory("doc"),
 				icon: BookTextIcon,
 				title: m["upload.cards.documents"](),
 				status: categoryStatus("doc") || "idle",
@@ -80,14 +78,7 @@
 		};
 
 		if (!DISABLE_ALL_EXTERNAL_REQUESTS) {
-			const formats = Array.from(
-				new Set([
-					...getSupportedFormats("vertd").split(", "),
-					...getSupportedFormats("mediabunny").split(", "),
-				]),
-			)
-				.filter((f) => f !== "none")
-				.join(", ");
+			const formats = getFormatsByCategory("video");
 
 			const mediabunnyAvailable = converters
 				.find((c) => c.name === "mediabunny")

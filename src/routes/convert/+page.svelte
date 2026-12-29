@@ -23,7 +23,7 @@
 	import {
 		AudioLines,
 		ArchiveIcon,
-		Box,
+		BoxIcon,
 		BookText,
 		DownloadIcon,
 		FileArchiveIcon,
@@ -75,7 +75,7 @@
 		video: FilmIcon,
 		doc: BookText,
 		image: ImageIcon,
-		model: Box,
+		model: BoxIcon,
 		unknown: FileQuestionMarkIcon,
 	};
 
