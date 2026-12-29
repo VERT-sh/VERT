@@ -51,7 +51,7 @@ export const normalizeVertdUrl = (value: string): string => {
 			throw new Error("vertd server URL must use HTTP or HTTPS");
 		return url.href.replace(/\/+$/, "");
 	} catch (err) {
-		throw new Error(`Invalid vertd server URL: ${err}`);
+		throw new Error(`Invalid vertd server URL: ${err}`, { cause: err });
 	}
 };
 

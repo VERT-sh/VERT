@@ -66,7 +66,12 @@ function readJson(filePath) {
 		const text = fs.readFileSync(filePath, "utf8");
 		return JSON.parse(text);
 	} catch (err) {
-		throw new Error(`Failed to read JSON from ${filePath}: ${err.message}`);
+		throw new Error(
+			`Failed to read JSON from ${filePath}: ${err.message}`,
+			{
+				cause: err,
+			},
+		);
 	}
 }
 

@@ -17,6 +17,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"devDependencies": {
+		"@eslint/js": "^10.0.1",
 		"@inlang/paraglide-js": "^2.29.3",
 		"@poppanator/sveltekit-svg": "^7.0.1",
 		"@sveltejs/adapter-static": "^4.0.1",

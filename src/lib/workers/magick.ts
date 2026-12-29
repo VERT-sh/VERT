@@ -160,7 +160,9 @@ const handleSpecialInput = async (
 			const { renderDicomToPng } = await loadDicomHelpers();
 			return await renderDicomToPng(new Uint8Array(buffer));
 		} catch (error) {
-			throw new Error(`Failed to parse DICOM: ${formatError(error)}`);
+			throw new Error(`Failed to parse DICOM: ${formatError(error)}`, {
+				cause: error,
+			});
 		}
 	}
 

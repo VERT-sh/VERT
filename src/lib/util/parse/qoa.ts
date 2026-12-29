@@ -78,7 +78,6 @@ export const encodeWav = (
 	writeString(view, offset, "data");
 	offset += 4;
 	view.setUint32(offset, dataLength, true);
-	offset += 4;
 
 	// copy pcm bytes
 	const uint8 = new Uint8Array(buffer);

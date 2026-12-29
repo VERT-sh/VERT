@@ -922,14 +922,12 @@ export class VertFile {
 		};
 
 		const castedErr = err as Error | string | ToastMsg;
-		let toastMsg: string | ToastMsg = "";
-		if (typeof castedErr === "string") {
-			toastMsg = castedErr;
-		} else if (castedErr instanceof Error) {
-			toastMsg = formatError(castedErr);
-		} else {
-			toastMsg = castedErr;
-		}
+		const toastMsg: string | ToastMsg =
+			typeof castedErr === "string"
+				? castedErr
+				: castedErr instanceof Error
+					? formatError(castedErr)
+					: castedErr;
 
 		// ToastManager.add({
 		// 	type: "error",

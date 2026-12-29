@@ -250,7 +250,7 @@ export class Converter {
 		);
 		if (!hasCodecValue) return { settings: normalized, changes };
 
-		let categories: SettingCategories = {};
+		let categories: SettingCategories;
 		try {
 			categories = await this.getAvailableSettings(input);
 		} catch (err) {

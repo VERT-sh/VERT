@@ -114,7 +114,7 @@ export const vertdFetch: {
 		return undefined as RouteResponseMap[typeof url];
 	}
 
-	let json: unknown = null;
+	let json: unknown;
 	try {
 		json = JSON.parse(normalizedText);
 	} catch {
