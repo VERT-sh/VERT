@@ -11,6 +11,7 @@
 	import {
 		AudioLinesIcon,
 		BookTextIcon,
+		BoxIcon,
 		CheckIcon,
 		FilmIcon,
 		ImageIcon,
@@ -45,35 +46,39 @@
 		[key: string]: {
 			formats: string;
 			icon: typeof ImageIcon;
+			color: string;
 			title: string;
 			status: WorkerStatus;
 		};
 	} = $derived.by(() => {
-		const output: {
-			[key: string]: {
-				formats: string;
-				icon: typeof ImageIcon;
-				title: string;
-				status: WorkerStatus;
-			};
-		} = {
+		const output: typeof worker = {
 			Images: {
 				formats: getFormatsByCategory("image"),
 				icon: ImageIcon,
+				color: "bg-accent-blue",
 				title: m["upload.cards.images"](),
 				status: categoryStatus("image"),
 			},
 			Audio: {
 				formats: getFormatsByCategory("audio"),
 				icon: AudioLinesIcon,
+				color: "bg-accent-purple",
 				title: m["upload.cards.audio"](),
 				status: categoryStatus("audio") || "idle",
 			},
 			Documents: {
 				formats: getFormatsByCategory("doc"),
 				icon: BookTextIcon,
+				color: "bg-accent-green",
 				title: m["upload.cards.documents"](),
 				status: categoryStatus("doc") || "idle",
+			},
+			Models: {
+				formats: getFormatsByCategory("model"),
+				icon: BoxIcon,
+				color: "bg-accent-orange",
+				title: m["upload.cards.models"](),
+				status: categoryStatus("model") || "idle",
 			},
 		};
 
@@ -95,6 +100,7 @@
 				formats,
 				icon: FilmIcon,
 				title: m["upload.cards.video"](),
+				color: "bg-accent-red",
 				status: videoStatus as WorkerStatus,
 			};
 		}
@@ -191,18 +197,15 @@
 
 		<div class="mt-8 flex flex-col gap-4 md:flex-row">
 			{#if browser}
-				<!-- TODO: add 3d model card -->
 				{#each Object.entries(worker) as [key, s], i (key)}
 					{@const Icon = s.icon}
 					<div class="file-category-card flex w-full flex-col gap-4">
 						<div class="file-category-card-inner">
 							<div
-								class={clsx("icon-container", {
-									"bg-accent-blue": key === "Images",
-									"bg-accent-purple": key === "Audio",
-									"bg-accent-green": key === "Documents",
-									"bg-accent-red": key === "Video",
-								})}
+								class={clsx(
+									"icon-container",
+									s.color || "bg-accent-blue",
+								)}
 							>
 								<Icon size="20" />
 							</div>
@@ -227,7 +230,7 @@
 								>
 									{#if key === "Video"}
 										<p
-											class="tems-center flex justify-center gap-2"
+											class="flex items-center justify-center gap-2"
 										>
 											<CheckIcon size="20" />
 											<Tooltip
@@ -254,7 +257,7 @@
 										</p>
 									{:else}
 										<p
-											class="tems-center flex justify-center gap-2"
+											class="flex items-center justify-center gap-2"
 										>
 											<CheckIcon size="20" />
 											{m[

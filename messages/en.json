@@ -26,6 +26,7 @@
 			"audio": "Audio",
 			"documents": "Documents",
 			"video": "Video",
+			"models": "3D Models",
 			"video_server_processing": "Local & server supported",
 			"local_supported": "Local supported",
 			"status": {
